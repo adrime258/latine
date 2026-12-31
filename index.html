@@ -161,6 +161,101 @@ input[type=checkbox]{box-shadow:none}
 .toast{background:rgba(22,42,30,.93);color:#fff;border:1px solid rgba(255,255,255,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 14px 34px rgba(0,0,0,.26)}
 .vinyl{background:var(--gl);border:1px solid var(--bor)}.bar,.prog{background:var(--line)}option{color:#1c2c21;background:#fff}
 .chip{background:var(--in);color:var(--ink)}.chip[aria-pressed=true]{background:#2c6b3c;color:#fff}mark,.leido .kn{background:var(--leaf)}
+/* ───── Sistema de acciones ─────
+   Nivel 1 .p    verde intenso: una por bloque, lo que toca hacer ahora
+   Nivel 2 button cristal neutro con contorno
+   Nivel 3 .b3 / .ib  sin fondo: texto o icono
+   .bx tono terracota para lo destructivo · aria-pressed = seleccionado (verde claro) · aria-busy = trabajando */
+:root{--r:16px;--p1:#3a8a50;--p2:#24633a;--sel:rgba(150,214,146,.6);--il1:#f3dc93;--il2:#a9d8a6;--il3:#fffdf5;--ilt:#c0714f}
+.dark{--p1:#4b9f61;--p2:#2c6f43;--sel:rgba(98,164,104,.42);--il1:#8d7a37;--il2:#3f7a4d;--il3:#22372b;--ilt:#d18e6d}
+button,a.b,.fl,#v>button:not(.menu),#v>.wide,#v .g3 button,#v>.row>button,#v>.row>a.b,.ops button,#fb>button,#fo>button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:11px 18px;border-radius:var(--r);border:1px solid var(--line);background:var(--in);box-shadow:inset 0 1px 0 var(--bor);line-height:1.25;text-align:center;transition:background .16s,border-color .16s,box-shadow .16s,transform .1s}
+button svg.i,a.b svg.i,.fl svg.i{width:20px;height:20px;flex:none}
+.wide{width:100%;margin-top:10px}
+@media(hover:hover){button:not(:disabled):hover,a.b:hover,.fl:hover{border-color:var(--deep)}#v .wl:hover,.li:not(:disabled):hover{background:var(--in)}}
+button:not(:disabled):active,.fl:active{transform:scale(.98)}
+button:disabled{opacity:.5;cursor:default}button[aria-busy=true]{opacity:.85;cursor:progress}
+.p,#v>.p,#v .p,#fb>.p,#fo>.p,#sheet .p,.dark .p,.dark #v .p,.dark #sheet .p{background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,0) 55%),linear-gradient(160deg,var(--p1),var(--p2))!important;color:#fff;border:1px solid rgba(255,255,255,.34)!important;font-weight:700;min-height:52px;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 20px rgba(28,92,50,.28)!important}
+@media(hover:hover){.p:not(:disabled):hover{filter:brightness(1.08)}}
+.b3,#v .b3,#v>.b3,#sheet .b3{background:none;border-color:transparent;box-shadow:none;color:var(--soft);min-height:44px;padding:10px 14px}
+@media(hover:hover){.b3:not(:disabled):hover{background:var(--in);color:var(--ink)}}
+.bx,#v .bx,#sheet .bx{color:var(--bad)}#sheet .bx.lleno{background:var(--bad)!important;color:#fff;border-color:transparent!important;font-weight:700;min-height:52px}.dark #sheet .bx.lleno{color:#2a120a}
+.ib,#v .ib{width:44px;height:44px;min-height:44px;padding:0;border-radius:14px;flex:none}.ib svg.i{width:22px;height:22px}.ib[aria-pressed=true] svg{fill:currentColor}.ib[aria-pressed=true]{color:#b98512}.dark .ib[aria-pressed=true]{color:#f0cf74}
+.fl{cursor:pointer;position:relative}.fl:focus-within{outline:2px solid var(--ink);outline-offset:2px}.fl input{position:absolute;opacity:0;width:1px;height:1px;padding:0;pointer-events:none}
+/* elección única: un solo carril con la opción marcada */
+.seg{display:flex;gap:4px;padding:4px;border-radius:20px;background:var(--in);border:1px solid var(--line)}
+.seg button,#v .seg button{flex:1;min-width:0;min-height:44px;padding:8px 6px;border-color:transparent;background:none;box-shadow:none;flex-direction:column;gap:1px;overflow-wrap:anywhere}.seg small{font-size:.76rem;line-height:1.1}
+.seg button[aria-pressed=true],.chips button[aria-pressed=true],.chip[aria-pressed=true],.op[aria-pressed=true],.dark .chips button[aria-pressed=true]{background:linear-gradient(160deg,rgba(255,255,255,.5),rgba(255,255,255,.04) 60%),var(--sel)!important;color:var(--ink);border-color:var(--deep)!important;font-weight:700;box-shadow:0 3px 10px rgba(38,84,58,.12)}
+.dark .seg button[aria-pressed=true],.dark .chips button[aria-pressed=true]{background:var(--sel)!important}
+.chip,.chips button{background:var(--in);border:1px solid var(--line);border-radius:14px;padding:9px 14px;min-height:44px}
+.fila{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}.fila>*{flex:1 1 140px;margin-top:0!important;width:auto}.fila>.b3{flex:0 1 auto}
+/* filas de acción: icono, texto, detalle */
+.li,#v .li{display:flex;width:100%;align-items:center;justify-content:flex-start;gap:14px;text-align:left;background:none;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;padding:13px 4px;min-height:56px;cursor:pointer;margin:0}.li>span{flex:1;min-width:0;overflow-wrap:anywhere}.li>svg.i{width:22px;height:22px;color:var(--deep)}.li>svg.i:last-child{width:18px;color:var(--soft)}.li:first-of-type{border-top:0}
+.par2{display:flex;align-items:center;gap:4px;border-top:1px solid var(--line)}.par2:first-of-type{border-top:0}#v .par2 .li{border:0;flex:1;min-width:0}
+.wl,#v .wl{display:block;border:0;border-top:1px solid var(--line);background:none;box-shadow:none;border-radius:0;padding:13px 4px;text-align:left;min-height:0}
+.barra button,#v .barra button{background:none;border:0;box-shadow:none;text-decoration:none;color:var(--soft);padding:8px 10px;min-height:44px}
+#home,#opt,#v #home{border-radius:50%;padding:0}#mini,#st{border-radius:99px;min-height:44px}
+.menu{border-radius:26px;display:flex;justify-content:flex-start;text-align:left}
+/* cabecera con acciones propias de la pantalla */
+.top{min-height:80px}.top .der{margin-left:auto;display:flex;gap:6px}.top .der button{background:var(--gl);border:1px solid var(--bor)}
+/* menú */
+#menuw{position:fixed;inset:0;z-index:10}.pop{position:fixed;min-width:232px;max-width:min(320px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;padding:6px;border-radius:20px;background:var(--solido);border:1px solid var(--bor);box-shadow:var(--canto),0 18px 48px rgba(20,50,32,.28);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);animation:sale .14s ease-out}
+.pop button{display:flex;width:100%;justify-content:flex-start;gap:12px;text-align:left;background:none;border:0;box-shadow:none;border-radius:14px;min-height:48px;padding:9px 12px}.pop button>span{min-width:0}.pop button:hover,.pop button:focus-visible{background:var(--sel)}.pop hr{border:0;border-top:1px solid var(--line);margin:5px 10px}.pop .bx{color:var(--bad)}
+@keyframes sale{from{opacity:0;transform:translateY(-4px)}}
+.toast{display:flex;gap:12px;align-items:center;justify-content:center;text-align:left;padding:12px 16px;animation:sale .16s ease-out}.toast svg.i{width:22px;height:22px;flex:none}.toast.ok svg{color:#a5dc9b}.toast.err svg{color:#f0a48f}.toast button{margin-left:auto;background:rgba(255,255,255,.16);border-color:transparent;box-shadow:none;color:#fff;min-height:40px;padding:6px 14px}
+.spin{width:18px;height:18px;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent;animation:gira .8s linear infinite;flex:none}@keyframes gira{to{transform:rotate(1turn)}}
+/* bloques */
+.card h2{font-size:1.12rem}.card h2+small{margin:-6px 0 12px}.sub2{color:var(--soft);font-size:.92rem;margin-top:4px}
+.fold summary::after,.mas>summary::after{content:"";width:8px;height:8px;border-right:1.7px solid var(--soft);border-bottom:1.7px solid var(--soft);transform:rotate(45deg);flex:none;margin:0 4px 3px 0;transition:transform .16s}.fold[open]>summary::after,.mas[open]>summary::after{transform:rotate(225deg);margin-bottom:-3px}.fold summary span{margin-left:auto}.fold summary{align-items:center}
+.mas{border-top:1px solid var(--line);margin-top:16px}.mas>summary{display:flex;justify-content:space-between;align-items:center;min-height:50px;list-style:none;font-weight:700}.mas>summary::-webkit-details-marker{display:none}.mas>summary small{font-weight:400;margin-left:auto;margin-right:12px}
+.vacio{text-align:center;padding:10px 0 4px}.vacio svg{width:148px;height:auto;margin:0 auto 10px;display:block}.vacio p{max-width:34ch;margin:0 auto 16px}.vacio .p,.vacio .fl{width:auto;min-width:210px}
+.pie{position:sticky;bottom:calc(env(safe-area-inset-bottom) + 10px);z-index:3;display:flex;gap:8px;padding:8px;border-radius:24px;background:var(--solido);border:1px solid var(--bor);box-shadow:var(--canto),var(--som)}.pie .p{flex:1}.pie .wide{margin:0}
+.dist{display:flex;gap:2px;height:14px;border-radius:7px;overflow:hidden;margin:4px 0 14px;background:var(--line)}.dist i{display:block;min-width:3px}.dist .sab{background:#3f8f50}.dist .apr{background:#c9a94a}.dist .rep{background:#b5533c}.dist .pend{background:#9db0a2}
+.ley{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px}.ley p{display:flex;justify-content:space-between;gap:8px;align-items:center}.es.pend::before{border-color:#9db0a2;background:#9db0a2}
+/* el texto latino, como en una edición */
+.ed{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.32rem;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}.ed .lw{border-bottom-color:var(--line)}.ed.vv{padding-left:36px}.ve{display:block;position:relative;padding-left:1em;text-indent:-1em}.ve[data-n]::before{content:attr(data-n);position:absolute;left:-36px;text-indent:0;font:.74rem/2.6 var(--f),sans-serif;color:var(--soft);font-variant-numeric:tabular-nums}
+.cinta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.cinta h2{margin:0!important}.crono{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.25rem}
+/* tarjeta de estudio: marco de tabula ansata, el soporte de las inscripciones romanas */
+.fc>div{padding:44px 46px;position:relative}.fc>div::before{content:"";position:absolute;inset:20px 32px;border:1px solid var(--deep);opacity:.32;border-radius:3px;pointer-events:none}
+.fc .asa{position:absolute;top:50%;width:13px;height:40px;margin-top:-20px;color:var(--deep);opacity:.32}.fc .asa.a{left:20px}.fc .asa.z{right:20px;transform:scaleX(-1)}
+.g3 [data-m]{flex-direction:column;gap:5px;min-height:62px;padding:8px 4px}.g3 [data-m]::before{content:"";width:9px;height:9px;border-radius:50%;background:#4d9a55}.g3 [data-m=d]::before{background:#c9a94a}.g3 [data-m=n]::before{background:#b5533c}.g3 [data-m][aria-pressed=true]{border-color:var(--deep)!important;background:var(--sel)!important}
+/* juegos */
+.jg{display:grid;grid-template-columns:1fr 1fr;gap:10px}#v .jg button{flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left;padding:14px;gap:8px;min-height:92px;border-radius:18px}.jg svg.i{color:var(--deep)}.jg small{font-size:.78rem;line-height:1.25}.jg+h3,.grupo{font-size:.9rem;font-weight:700;color:var(--soft);margin:18px 0 8px}
+.ops button{justify-content:flex-start;text-align:left}
+/* ilustraciones */
+.ilu{color:var(--ink);overflow:visible}.ilu .o{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.ilu .f1{fill:var(--il1)}.ilu .f2{fill:var(--il2)}.ilu .f3{fill:var(--il3)}.ilu .f4{fill:var(--ilt)}.ilu text{font:600 10px 'Cormorant Garamond',Georgia,serif;fill:currentColor;letter-spacing:.14em}
+.marca{position:absolute;right:14px;top:12px;width:104px;opacity:.9;pointer-events:none}.card.con{position:relative;overflow:hidden}.con .deja{padding-right:104px}
+/* inicio */
+.isHome .art{width:min(100%,330px);max-width:330px;height:auto;max-height:19vh;margin-bottom:2px}.isHome .hero h1{font-size:min(4rem,8.4vh)}.isHome .hero{margin-bottom:12px}
+.hoy{display:flex;align-items:center;gap:14px;padding:16px 18px;margin-bottom:12px}.hoy>span{flex:1;min-width:0}.hoy .p{flex:none}
+.isHome #v:has(.hero){display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}.isHome #v:has(.hero)>*{grid-column:1/-1;margin-bottom:0}.isHome #v:has(.hero)>.menu{grid-column:auto;flex-direction:column;align-items:flex-start;gap:9px;padding:14px;margin:0}.isHome .menu>svg{display:none}.isHome .menu i{width:44px;height:44px}.isHome .foot{margin-top:6px}
+.isHome{padding-bottom:calc(env(safe-area-inset-bottom) + 28px)!important}
+@media(min-width:800px){.isHome #v:has(.hero){grid-template-columns:repeat(3,1fr);max-width:820px;gap:14px}.isHome #v:not(:has(.hero)){display:block;max-width:560px}.isHome .art{max-width:400px;max-height:24vh;width:400px}.isHome .menu{padding:20px!important}
+body:not(.isHome)[data-s=opt] #v{max-width:900px;margin:auto}body:not(.isHome)[data-s=voc] #v{max-width:820px}.g2.tres{grid-template-columns:repeat(3,1fr)}.jg{grid-template-columns:repeat(4,1fr)}.dosc{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.ley{grid-template-columns:repeat(4,1fr)}.ley p{flex-direction:column;align-items:flex-start}.p.wide{max-width:none}}
+@media(max-width:360px){.jg{grid-template-columns:1fr}.fc>div{padding:40px 38px}.seg button,#v .seg button{font-size:.88rem}.hoy{flex-wrap:wrap}.hoy .p{width:100%}.marca{width:80px}.con .deja{padding-right:80px}}
+.g2.tres>button{flex-direction:column;align-items:flex-start;gap:6px;justify-content:flex-start;padding:14px}.g2.tres svg.i{color:var(--deep);width:24px;height:24px}
+@media(max-width:799px){.g2.tres{grid-template-columns:repeat(3,1fr)}.g2.tres>button{padding:12px 10px}.g2.tres small{font-size:.76rem}}
+@media(max-width:340px){.g2.tres{grid-template-columns:1fr}}
+.legt{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin:0 auto 16px;color:var(--soft);font-size:.86rem}.legt i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:7px;vertical-align:-2px;border:1.5px solid #6d7f7088}.legt .e{background:#dcefd5;border-color:#7fae74}.legt .r{background:#6fae66;border-color:#6fae66}.legt .h{background:#1f4a2b;border-color:#1f4a2b}.dark .legt .h,.dark .tm.h{border-color:#7fae74}
+#sheet .tm-o{justify-content:flex-start;border-radius:var(--r);background:var(--in);color:var(--ink);border:1px solid var(--line)}#sheet .tm-o i{width:14px;height:14px;border-radius:50%;border:1.5px solid #7fae74}#sheet .tm-o.e i{background:#dcefd5}#sheet .tm-o.r i{background:#6fae66}#sheet .tm-o.h i{background:#1f4a2b}#sheet .tm-o[aria-pressed=true]{background:var(--sel);border-color:var(--deep);font-weight:700}#sheet .tm-o svg{margin-left:auto}
+.buscar{display:flex;gap:8px}.buscar input{flex:1;min-width:0}.buscar .p{flex:none}
+.tresn{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tresn input{width:100%}
+input,textarea,select{border:1px solid var(--line);border-radius:var(--r);min-height:46px}.card select{border-radius:var(--r)}
+svg.fin{width:118px;margin:0 auto 6px;display:block}
+.top{gap:14px}.top h1{min-width:0;overflow-wrap:anywhere}@media(max-width:360px){.top span{width:52px;height:62px}.top{gap:10px}.top h1,[data-s=voc] .top h1{font-size:1.7rem}}
+.top .der svg.i{width:20px;height:20px}.top .der button:not(.ib){padding:9px 15px;min-height:44px}.top .der .p{min-height:44px}
+#v>button.b3,#v>.wide.b3{background:none;border-color:transparent;box-shadow:none}
+.ed .kn{background:var(--sel);border-radius:4px;border-bottom-color:transparent}
+.card.sum{margin:0 auto 16px;max-width:none}.temas{max-width:none}
+textarea{min-height:150px;line-height:1.55}.card label.f textarea{min-height:84px}
+.jg,#v .jg{grid-template-columns:repeat(2,minmax(0,1fr))}.jg b{font-size:.96rem}.barra button{color:var(--deep)!important;font-weight:700}
+@media(max-width:420px){[data-s=voc] .top:has(.der) h1{font-size:1.7rem}.top:has(.der) h1{font-size:2rem}}
+@media(min-width:800px){.jg,#v .jg{grid-template-columns:repeat(4,minmax(0,1fr))}#tr{min-height:300px}}
+.dark{--p1:#3b8a50;--p2:#256640}
+@media(min-width:800px){.isHome header,[data-s=voc] header{max-width:820px;margin-left:auto;margin-right:auto}[data-s=opt] header{max-width:900px;margin-left:auto;margin-right:auto}}
+@media(max-width:360px){.g2.tres{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px}.g2.tres>button{padding:12px 8px}.g2.tres b{font-size:.92rem}.jg,#v .jg{grid-template-columns:minmax(0,1fr)}#v .jg button{min-height:56px;flex-direction:row;align-items:center}.top:has(.der button:not(.ib))>span{display:none}[data-s=voc] .top:has(.der) h1{font-size:1.65rem}}
+.chips button{min-width:46px}
+.vacio button svg,.vacio .fl svg{width:20px;margin:0}
+.toast{top:auto;bottom:calc(env(safe-area-inset-bottom) + 18px);z-index:11}@media(max-width:420px){.ed.vv{font-size:1.2rem;padding-left:32px}.ve[data-n]::before{left:-32px}}
 @media(prefers-reduced-transparency:reduce){:root,.dark{--gl:var(--solido);--blur:none}}
 @media(prefers-contrast:more){:root,.dark{--gl:var(--solido);--soft:var(--ink)}}
 
@@ -210,10 +305,10 @@ function draw(src,isImg){
 }
 function pickIcon(){
  document.body.classList.add('isHome');
- v.innerHTML=`<div class="card"><h2>Salve! Elige el icono de tu app</h2><div class="row">${['🦉','🏛️','🌿','📜','🕯️','🐈','☕','🌙'].map(e=>`<button class="big">${e}</button>`).join('')}</div>
- <input id="em" placeholder="U otro emoji" style="margin-top:12px"><label><small style="margin:14px 0 6px">O sube una foto</small><input type="file" id="ph" accept="image/*"></label>
+ v.innerHTML=`<div class="card"><h2>${get('icon','')?'Icono de la app':'Salve! Elige el icono de tu app'}</h2><div class="row">${['🦉','🏛️','🌿','📜','🕯️','🐈','☕','🌙'].map(e=>`<button class="big">${e}</button>`).join('')}</div>
+ <input id="em" placeholder="U otro emoji" style="margin-top:12px"><label class="fl wide">${ico('imagen')}Usar una foto<input type="file" id="ph" accept="image/*"></label>
  <div style="text-align:center;margin-top:14px"><img id="pv" width="90" style="border-radius:22px" alt="Vista previa del icono" src="${get('icon','')||draw('🦉')}"></div>
- <button class="p wide" id="ok">Guardar icono</button>${get('icon','')?'<button class="wide" id="can" style="background:var(--bg)">Cancelar</button>':''}<small style="margin-top:12px">Después, en el iPhone: Safari → Compartir → Añadir a pantalla de inicio. En Android: menú de Chrome → Añadir a pantalla de inicio.</small></div>`;
+ <button class="p wide" id="ok">Guardar icono</button>${get('icon','')?'<button class="wide b3" id="can">Cancelar</button>':''}<small style="margin-top:12px">Después, en el iPhone: Safari → Compartir → Añadir a pantalla de inicio. En Android: menú de Chrome → Añadir a pantalla de inicio.</small></div>`;
  let cur=$('#pv').src;const show=u=>{cur=$('#pv').src=u;icon(u)};
  v.querySelectorAll('.big').forEach(b=>b.onclick=()=>show(draw(b.textContent)));
  $('#em').oninput=e=>e.target.value&&show(draw(e.target.value));
@@ -226,18 +321,70 @@ function pickIcon(){
 const P={voc:'<rect x="3" y="7" width="13" height="14" rx="2"/><path d="M8 3h11a2 2 0 012 2v12M7 12h5M7 16h3"/>',temas:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',prac:'<path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/>',dict:'<path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zv14"/>',timer:'<path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/>',book:'<path d="M5 19C5 10 11 4 20 4c0 9-6 15-15 15zM4 21L14 10"/>',opt:'<path d="M4 7h16M4 12h16M4 17h16"/>',go:'<path d="M9 5l7 7-7 7"/>'};
 const ico=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${P[k]}</svg>`;
 let back=null;
-const head=(k,t)=>{back=null;document.body.dataset.s=k;$('#music').hidden=k!=='timer';$('#sheet')?.remove();document.body.classList.remove('isHome');scrollTo(0,0);return`<div class="top"><span>${ico(k)}</span><h1>${t}</h1></div>`};
-const leaves=[0,1,2,3,4].map(i=>`<ellipse cx="${38+i*5}" cy="${132-i*19}" rx="11" ry="5" transform="rotate(${i%2?35:-35} ${38+i*5} ${132-i*19})"/>`).join('');
-const art=`<svg class="art" viewBox="0 0 300 160" aria-hidden="true"><circle cx="150" cy="70" r="54" fill="#f7e7a6" opacity=".75"/><path d="M95 150V78a55 55 0 01110 0v72" fill="none" stroke="currentColor" stroke-width="2"/><g fill="var(--card)" stroke="currentColor" stroke-width="1.5"><path d="M122 80h56v8h-56zM130 88h12v52h-12zM158 88h12v52h-12zM116 140h68v10h-68z"/></g><g fill="var(--leaf)" stroke="currentColor"><g>${leaves}</g><g transform="matrix(-1 0 0 1 300 0)">${leaves}</g></g><path d="M36 150Q40 90 62 52M264 150Q260 90 238 52M20 150h260" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>`;
+const head=(k,t,x='')=>{back=null;$('#menuw')?.remove();document.body.dataset.s=k;$('#music').hidden=k!=='timer';$('#sheet')?.remove();document.body.classList.remove('isHome');scrollTo(0,0);return`<div class="top"><span>${ico(k)}</span><h1>${t}</h1>${x?`<div class="der">${x}</div>`:''}</div>`};
+/* Iconos: una sola familia, trazo de 1,6 en cuadrícula de 24 */
+Object.assign(P,{mas:'<path d="M12 5v14M5 12h14"/>',puntos:'<circle cx="5.5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18.5" cy="12" r="1.2"/>',editar:'<path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/>',borrar:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>',cerrar:'<path d="M6 6l12 12M18 6L6 18"/>',buscar:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>',baja:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',sube:'<path d="M12 16V5M7 9l5-5 5 5M5 20h14"/>',sync:'<path d="M4 11a8 8 0 0114-4l2 2M20 5v4h-4M20 13a8 8 0 01-14 4l-2-2M4 19v-4h4"/>',estrella:'<path d="M12 4l2.5 5.2 5.7.8-4.1 4 1 5.6L12 17l-5.1 2.6 1-5.6-4.1-4 5.7-.8z"/>',ver:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',texto:'<path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7"/>',pegar:'<path d="M8 5H5v16h14V5h-3M8 3h8v4H8zM9 12h6M9 16h4"/>',datos:'<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',llave:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/>',ok:'<path d="M5 12.5l4.5 4.5L19 7"/>',alerta:'<path d="M12 4l9 16H3zM12 10v4M12 17h.01"/>',libros:'<path d="M5 4h4v16H5zM9 4h4v16H9zM14 5l4-1 3 15-4 1z"/>',fuera:'<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>',imagen:'<path d="M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5"/><circle cx="15.5" cy="9" r="1.3"/>',reloj:'<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>',letra:'<path d="M5 19L11 5h2l6 14M7.5 14h9"/>',
+ cambia:'<path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/>',par:'<path d="M4 6h6v5H4zM14 13h6v5h-6zM10 8.5h4v7"/>',intruso:'<circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><circle cx="7" cy="17" r="3"/><path d="M14 14l6 6M20 14l-6 6"/>',persona:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/>',repite:'<path d="M5 5v5h5M5 10a8 8 0 112 8"/>',forma:'<path d="M12 21v-9M12 12L6 5M12 12l6-7M9 21h6"/>',teclado:'<path d="M3 7h18v11H3zM7 11h.01M11 11h.01M15 11h.01M8 15h8"/>'});
+/* Ilustraciones: trazo fino y tres tintas del tema; pesan menos de 1 kB cada una y cambian con el modo oscuro */
+const hoja5=(n,r0,a0,a1,cx,cy)=>Array.from({length:n},(_,i)=>{const a=a0+(a1-a0)*i/(n-1),x=cx+r0*Math.cos(a),y=cy+r0*Math.sin(a),d=a*180/Math.PI+90;return[-1,1].map(s=>`<ellipse class="f2 o" style="fill:var(--il2)" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="8.5" ry="3.6" transform="rotate(${(d+s*36*(a1>a0?1:-1)).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)}) translate(${a1>a0?8:-8} 0)"/>`).join('')}).join('');
+const ILU={
+ volumen:['0 0 160 100','<path class="f3 o" d="M34 20h92v60H34z"/><path class="o" d="M48 34h52M48 44h62M48 54h58M48 64h36" opacity=".6"/><path class="f4" d="M44 30h3v8h-3z"/><rect class="f2 o" x="24" y="14" width="14" height="72" rx="7"/><rect class="f2 o" x="122" y="14" width="14" height="72" rx="7"/><path class="o" d="M31 14V6M31 86v8M129 14V6M129 86v8"/>'],
+ tabla:['0 0 160 100','<rect class="f1 o" x="16" y="18" width="58" height="70" rx="6"/><rect class="f1 o" x="80" y="18" width="58" height="70" rx="6"/><rect class="f3 o" x="24" y="27" width="42" height="52" rx="2"/><rect class="f3 o" x="88" y="27" width="42" height="52" rx="2"/><path class="o" d="M30 38h28M30 47h30M30 56h22M94 38h28M94 47h20" opacity=".6"/><path class="o" d="M74 36h6M74 70h6"/><path class="f4 o" d="M112 88l30-50 5 3-30 50-7 4z"/>'],
+ capsa:['0 0 160 100','<rect class="f3 o" x="52" y="12" width="14" height="50" rx="7"/><rect class="f3 o" x="70" y="4" width="14" height="58" rx="7"/><rect class="f3 o" x="90" y="14" width="14" height="50" rx="7"/><path class="o" d="M59 12V6M77 4v-3M97 14V8"/><path class="f4" d="M80 30h9v8h-9z"/><path class="f2 o" d="M42 46v40c0 7 76 7 76 0V46"/><path class="f2 o" d="M42 46c0 8 76 8 76 0"/><path class="o" d="M42 60c0 8 76 8 76 0M42 76c0 8 76 8 76 0" opacity=".6"/>'],
+ tintero:['0 0 160 100','<path class="f3 o" d="M22 80l14-52h70l-14 52z"/><path class="o" d="M46 42h44M43 52h44M40 62h28" opacity=".6"/><path class="f2 o" d="M106 60h32l4 26c0 5-40 5-40 0z"/><ellipse class="f1 o" cx="122" cy="60" rx="16" ry="4"/><path class="f4 o" d="M121 60l17-52 5 2-17 50z"/>'],
+ estela:['0 0 160 100','<path class="f3 o" d="M50 30h60v60H50z"/><path class="f1 o" d="M46 30l34-20 34 20z"/><circle class="o" cx="80" cy="23" r="3.500"/><path class="f2 o" d="M42 90h76v6H42z"/><text x="81" y="50" text-anchor="middle">VERBA</text><text x="81" y="64" text-anchor="middle">DISCO</text><path class="o" d="M62 76h36" opacity=".5"/>'],
+ codice:['0 0 160 100','<path class="f2 o" d="M14 22v64c24-6 46-5 66 4 20-9 42-10 66-4V22"/><path class="f3 o" d="M80 22C62 12 42 10 22 14v62c20-4 40-2 58 7 18-9 38-11 58-7V14c-20-4-40-2-58 8z"/><path class="o" d="M80 22v61"/><path class="o" d="M34 28c12-1 24 0 34 5M34 39c12-1 24 0 34 5M34 50c12-1 24 0 34 5M92 33c10-5 22-6 34-5M92 44c10-5 22-6 34-5" opacity=".6"/><path class="f4" d="M108 10h9v26l-4.500-5-4.500 5z"/>'],
+ corona:['0 0 160 100',hoja5(8,38,1.75,4.35,80,50)+hoja5(8,38,1.39,-1.21,80,50)+'<path class="o" d="M72 90q8-6 16 0"/>']};
+const ilu=(k,c='')=>`<svg class="ilu ${c}" viewBox="${ILU[k][0]}" aria-hidden="true">${ILU[k][1]}</svg>`;
+const vacio=(k,t,b='')=>`<div class="vacio">${ilu(k)}<p>${t}</p>${b}</div>`;
+/* Inicio: columna jónica, rollo abierto y ánfora sobre una misma línea */
+const art=`<svg class="art ilu" viewBox="0 0 330 150" aria-hidden="true"><circle cx="165" cy="66" r="56" style="fill:var(--il1);opacity:.75"/>
+<g transform="translate(58 0)"><path class="f3 o" d="M-16 48h32l3 80h-38z"/><path class="o" d="M-9 50l-1.500 77M-3 50l-.5 77M3 50l.5 77M9 50l1.500 77" opacity=".5"/><path class="f3 o" d="M-20 36c0-6 40-6 40 0v8h-40z"/><circle class="f3 o" cx="-21" cy="42" r="8"/><circle class="f3 o" cx="21" cy="42" r="8"/><path class="o" d="M-21 46a4 4 0 114-4M21 46a4 4 0 10-4-4"/><path class="f2 o" d="M-28 26h56v6h-56zM-23 128h46v6h-46zM-27 134h54v7h-54z"/></g>
+<path class="f3 o" d="M112 52h108v72H112z"/><path class="f4" d="M124 62h4v11h-4z"/><path class="o" d="M132 66h66M124 80h80M124 92h72M124 104h80M124 115h40" opacity=".55"/><rect class="f2 o" x="101" y="46" width="15" height="84" rx="7.500"/><rect class="f2 o" x="216" y="46" width="15" height="84" rx="7.500"/><path class="o" d="M108.5 46v-9M108.5 130v9M223.500 46v-9M223.500 130v9"/>
+<g transform="translate(275 0)"><path class="f4 o" style="fill-opacity:.55" d="M-13 44h26v6h-5v13c18 7 23 25 16 45-4 11-11 19-14 27h-20c-3-8-10-16-14-27-7-20-2-38 16-45V50h-5z"/><path class="o" d="M-9 53c-17-1-22 10-18 24M9 53c17-1 22 10 18 24M-26 84h52M-26 91h52M-23 102h46"/><path class="o" d="M-22 88l4 3 4-3 4 3 4-3 4 3 4-3 4 3 4-3 4 3 4-3" opacity=".7"/></g><path class="o" d="M16 141h298"/></svg>`;
 
+/* Menú contextual: se abre junto al botón, no se sale de la pantalla y se maneja con teclado */
+function menu(b,items){
+ $('#menuw')?.remove();items=items.filter(Boolean);const w=document.createElement('div');w.id='menuw';
+ w.innerHTML=`<div class="pop" role="menu">${items.map((x,i)=>(x.x&&i?'<hr>':'')+`<button role="menuitem" data-mi="${i}" class="${x.x?'bx':''}">${ico(x.i)}<span>${esc(x.t)}${x.s?`<small>${esc(x.s)}</small>`:''}</span></button>`).join('')}</div>`;
+ document.body.append(w);const p=w.firstChild,r=b.getBoundingClientRect(),h=p.offsetHeight,an=p.offsetWidth,W=document.documentElement.clientWidth;
+ p.style.left=Math.max(12,Math.min(r.right-an,W-an-12))+'px';p.style.top=(r.bottom+8+h<innerHeight-12?r.bottom+8:Math.max(12,r.top-h-8))+'px';
+ b.setAttribute('aria-expanded','true');const bs=[...p.querySelectorAll('button')];
+ const fin=foco=>{w.remove();removeEventListener('scroll',cierra);removeEventListener('resize',cierra);b.setAttribute('aria-expanded','false');if(foco&&b.isConnected)b.focus({preventScroll:true})},cierra=()=>fin();
+ w.onclick=e=>{const m=e.target.closest('[data-mi]');fin(!m);if(m)items[m.dataset.mi].f()};
+ w.onkeydown=e=>{const i=bs.indexOf(document.activeElement);if(e.key==='Escape'||e.key==='Tab'){e.preventDefault();e.stopPropagation();fin(true)}else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();bs[(i+(e.key==='ArrowDown'?1:-1)+bs.length)%bs.length].focus()}};
+ setTimeout(()=>{addEventListener('scroll',cierra,{passive:true});addEventListener('resize',cierra)},0);bs[0].focus({preventScroll:true});
+}
+const PTS=`<button class="ib" id="acc" aria-label="Más acciones" aria-haspopup="menu" aria-expanded="false">${ico('puntos')}</button>`;
+const hojaBase=(html,rot='')=>{$('#sheet')?.remove();const d=document.createElement('div');d.id='sheet';d.innerHTML=`<div class="card" role="dialog" aria-modal="true" ${rot?`aria-label="${esc(rot)}"`:''}>${html}</div>`;d.onclick=e=>{if(e.target===d)d.remove()};document.body.append(d);return d};
+/* Confirmación para lo que no tiene vuelta atrás */
+function confirma(t,txt,si,f){const d=hojaBase(`<h2>${esc(t)}</h2><p>${esc(txt)}</p><div class="fila"><button id="cno">Cancelar</button><button class="bx lleno" id="csi">${esc(si)}</button></div>`,t);d.querySelector('#cno').onclick=()=>d.remove();d.querySelector('#csi').onclick=()=>{d.remove();f()};d.querySelector('#cno').focus({preventScroll:true})}
+/* Botón trabajando: devuelve la función que lo deja como estaba o con otro texto */
+function carga(b,t){const h=b.innerHTML;b.disabled=true;b.setAttribute('aria-busy','true');b.innerHTML='<i class="spin"></i><span></span>';b.lastChild.textContent=t;return x=>{b.disabled=false;b.removeAttribute('aria-busy');b.innerHTML=x??h}}
+function toast(t,k='',a){document.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast '+k;d.setAttribute('role','alert');d.innerHTML=(k?ico(k==='ok'?'ok':'alerta'):'')+'<span></span>'+(a?`<button>${esc(a.t)}</button>`:'');d.querySelector('span').textContent=t;if(a)d.querySelector('button').onclick=()=>{d.remove();a.f()};document.body.append(d);setTimeout(()=>d.remove(),a?8000:5500)}
+const seg=(k,ops,sel,rot='')=>`<div class="seg" data-seg="${k}" role="group" aria-label="${esc(rot||k)}">${ops.map(([x,t,s])=>`<button type="button" data-x="${esc(x)}" aria-pressed="${String(x)===String(sel)}"><span>${esc(t)}</span>${s?`<small>${esc(s)}</small>`:''}</button>`).join('')}</div>`;
+const onSeg=(k,f,r=document)=>r.querySelectorAll(`[data-seg="${k}"] button`).forEach(b=>b.onclick=()=>{b.parentElement.querySelectorAll('button').forEach(z=>z.setAttribute('aria-pressed',z===b));f(b.dataset.x,b)});
+const li=(id,i,t,s='')=>`<button class="li" id="${id}">${ico(i)}<span>${t}${s?`<small>${s}</small>`:''}</span></button>`;
+const liF=(id,i,t,s,ac)=>`<label class="li fl">${ico(i)}<span>${t}<small>${s}</small></span><input type="file" id="${id}" accept="${ac}"></label>`;
+/* Texto latino como en una edición: en verso, numera cada cinco líneas (con el número real si la referencia lo da) */
+function edicion(t,pal,r=''){
+ const L=String(t).split('\n'),verso=L.length>3&&L.length>t.length/75;if(!verso)return{c:'ed',h:pal(t)};
+ const m=String(r).match(/(\d+)\s*[-–]\s*(\d+)\s*$/),n0=m&&+m[2]-m[1]+1===L.length?+m[1]:1;
+ return{c:'ed vv',h:L.map((l,i)=>`<span class="ve"${(n0+i)%5===0||!i&&n0>1?` data-n="${n0+i}"`:''}>${pal(l)}${i<L.length-1?'\n':''}</span>`).join('')}}
+const latin=(t,pal,r)=>{const e=edicion(t,pal,r);return`<div class="${e.c}" lang="la">${e.h}</div>`};
 /* Inicio */
+function hoyToca(){
+ if(run)return{t:'Traducción a medias',s:ref(run.f),b:'Continuar',f:exercise};
+ return VOC.hoy()||(get('bank',[]).length?{t:'Practica una traducción',s:'Elige extensión y empieza',b:'Traducir',f:prac}:{t:'Empieza por un texto',s:'Vocabula preparará sus palabras difíciles',b:'Añadir',f:()=>VOC.anadir()});
+}
 function home(){
- back=null;delete document.body.dataset.s;
- const d=get('exam',''),n=d?Math.ceil((new Date(d)-new Date)/864e5):null;
+ back=null;delete document.body.dataset.s;$('#menuw')?.remove();
+ const d=get('exam',''),n=d?Math.ceil((new Date(d)-new Date)/864e5):null,h=hoyToca();
  document.body.classList.add('isHome');$('#music').hidden=true;scrollTo(0,0);
- v.innerHTML=`<div class="hero">${art}<h1>Latine</h1><p>¿Qué vamos a hacer hoy?</p></div>${[['dict','Diccionario','Busca una palabra latina'],['book','Mi cuaderno','Palabras para repasar'],['voc','Vocabula','Léxico de los autores y tarjetas'],['prac','Traducción','Practica como en el examen'],['temas','Temas','Los 68 del temario'],['timer','Pomodoro','Estudiar y traducir']].map(m=>`<button class="menu" data-go="${m[0]}"><i>${ico(m[0])}</i><span><b>${m[1]}</b><small>${m[2]}</small></span>${ico('go')}</button>`).join('')}
- <small class="foot">${n>0?`Quedan ${n} días para el examen. Paulatim, sed firmiter.`:'Anota la fecha del examen en los ajustes.'}</small>`;
+ v.innerHTML=`<div class="hero">${art}<h1>Latine</h1><p>¿Qué vamos a hacer hoy?</p></div><div class="card hoy"><span><b>${esc(h.t)}</b><small>${esc(h.s)}</small></span><button class="p" id="hoy">${h.b}</button></div>${[['voc','Vocabula','Léxico y tarjetas'],['prac','Traducción','Como en el examen'],['dict','Diccionario','Busca una palabra'],['book','Mi cuaderno','Palabras anotadas'],['temas','Temas','Los 68 del temario'],['timer','Pomodoro','Tiempo de estudio']].map(m=>`<button class="menu" data-go="${m[0]}"><i>${ico(m[0])}</i><span><b>${m[1]}</b><small>${m[2]}</small></span></button>`).join('')}
+ ${n>0?`<small class="foot">Quedan ${n} ${n===1?'día':'días'} para el examen. Paulatim, sed firmiter.</small>`:'<button class="b3" id="fex">Anotar la fecha del examen</button>'}`;
  v.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>({dict,prac,timer,book,temas,voc:()=>VOC.home()})[b.dataset.go]());
+ $('#hoy').onclick=()=>h.f();if($('#fex'))$('#fex').onclick=()=>{options();$('#ex').scrollIntoView({block:'center'});$('#ex').focus({preventScroll:true})};
 }
 
 /* Diccionario */
@@ -271,29 +418,31 @@ async function es(t){
 }
 const plain=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 function dict(q=''){
- v.innerHTML=`${head('dict','Diccionario')}<div class="card"><input id="q" placeholder="rosam, amavit, rex…" autocapitalize="off" autocorrect="off" value="${esc(q)}"><button class="p wide" id="go">Buscar</button></div><div id="res" aria-live="polite"></div>`;
+ v.innerHTML=`${head('dict','Diccionario')}<div class="card"><div class="buscar"><input id="q" type="search" placeholder="amavit…" aria-label="Palabra latina" autocapitalize="off" autocorrect="off" value="${esc(q)}"><button class="p" id="go">${ico('buscar')}Buscar</button></div></div><div id="res" aria-live="polite"><div class="card">${vacio('codice','Escribe la palabra tal como aparece en el texto. Encontraré su lema, sus significados y su análisis.')}</div></div>`;
  const find=async()=>{
-  const w=plain($('#q').value.trim()),res=$('#res');if(!w)return;
-  res.innerHTML='<div class="card">Buscando…</div>';
+  const w=plain($('#q').value.trim()),res=$('#res');if(!w)return $('#q').focus();
+  const fin=carga($('#go'),'Buscando');res.innerHTML='';
   try{
    let a=await entry(w.toLowerCase());
    if(!a.length)a=await entry(w[0].toUpperCase()+w.slice(1).toLowerCase());
    const lem=[...new Set(a.flatMap(x=>x.lemmas.map(plain)))].filter(x=>x!==w).slice(0,3);
    for(const x of lem)a=a.concat(await entry(x));
-   const links=`<div class="row"><a class="b" target="_blank" href="https://en.wiktionary.org/wiki/${encodeURIComponent(w)}#Latin">Wiktionary</a><a class="b" target="_blank" href="https://www.nihilscio.it/">NihilScio</a></div>`;
-   if(!a.length){res.innerHTML='<div class="card">No encuentro esa forma. Revisa la escritura o consúltala aquí:</div>'+links;return}
+   const links=`<div class="fila"><a class="b b3" target="_blank" rel="noopener" href="https://en.wiktionary.org/wiki/${encodeURIComponent(w)}#Latin">${ico('fuera')}Wiktionary</a><a class="b b3" target="_blank" rel="noopener" href="https://www.nihilscio.it/">${ico('fuera')}NihilScio</a></div>`;
+   if(!res.isConnected)return;
+   if(!a.length){res.innerHTML='<div class="card"><h2>No encuentro esa forma</h2><p>Revisa la escritura o consúltala en otra fuente.</p>'+links+'</div>';return}
    const means=[...new Set(a.flatMap(x=>x.means))].slice(0,8);
-   const tr=await Promise.all(means.map(es));
+   const tr=await Promise.all(means.map(es));if(!res.isConnected)return;
    const info=a.map(x=>`<p><b>${esc(x.head)}</b><small>${esc(gram(x.pos))}</small></p><ul>${x.forms.map(f=>`<li>${esc(gram(f))}</li>`).join('')}</ul><small>${esc(gram((x.head.match(/;.*|\(.*\)|\s[mfn]\b/g)||[]).join(' ')))}</small><br>`).join('');
-   res.innerHTML=`<div class="card"><h2>${esc(w)}</h2>${tr.length?`<ul>${tr.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:'Sin significado disponible.'}<small style="margin:16px 0 8px">¿De qué autor es?</small><div class="row" id="aus" role="group" aria-label="Autor"></div><button class="wide p" id="save">Guardar en mi cuaderno</button><button class="wide" id="tov" style="background:var(--bg)">Añadir a Vocabula</button></div>
-   <div class="card"><button id="eye" class="p" aria-pressed="false"></button><div id="inf" class="hide" aria-hidden="true" style="margin-top:14px">${info}</div></div>${links}`;
+   res.innerHTML=`<div class="card"><h2 class="lat" style="font-size:1.9rem">${esc(w)}</h2>${tr.length?`<ul>${tr.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:'Sin significado disponible.'}<small style="margin:18px 0 8px">¿De qué autor es?</small><div class="row" style="justify-content:flex-start" id="aus" role="group" aria-label="Autor"></div><div class="fila"><button class="p" id="save">Guardar en mi cuaderno</button><button id="tov">${ico('voc')}Añadir a Vocabula</button></div></div>
+   <div class="card"><div class="cinta"><h2>Gramática</h2><button id="eye" class="b3" aria-pressed="false"></button></div><div id="inf" class="hide" aria-hidden="true">${info}</div>${links}</div>`;
    const eye=$('#eye'),inf=$('#inf');
-   const paint=h=>{inf.classList.toggle('hide',h);inf.setAttribute('aria-hidden',h);eye.setAttribute('aria-pressed',!h);eye.innerHTML=`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>${h?'<path d="M3 3l18 18"/>':''}</svg> ${h?'Ver gramática':'Ocultar gramática'}`};
+   const paint=h=>{inf.classList.toggle('hide',h);inf.setAttribute('aria-hidden',h);eye.setAttribute('aria-pressed',!h);eye.innerHTML=ico('ver')+(h?'Ver gramática':'Ocultar')};
    paint(true);eye.onclick=()=>paint(!inf.classList.contains('hide'));
    let sel='';authorButtons(a=>sel=a);
    $('#tov').onclick=()=>VOC.capture(w,{autor:sel});
-   $('#save').onclick=e=>{keepWord(w,tr.slice(0,3).join('; '),sel);e.target.textContent=sel?'Guardada en '+sel:'Guardada'};
-  }catch(e){res.innerHTML='<div class="card">No se pudo conectar. Comprueba tu conexión y vuelve a buscar.</div>'}
+   $('#save').onclick=e=>{keepWord(w,tr.slice(0,3).join('; '),sel);e.currentTarget.innerHTML=ico('ok')+'Guardada';toast(sel?'Guardada en tu cuaderno, en '+sel:'Guardada en tu cuaderno','ok')};
+  }catch(e){if(res.isConnected)res.innerHTML='<div class="card"><h2>No se pudo conectar</h2><p>Comprueba tu conexión y vuelve a buscar.</p></div>'}
+  finally{fin()}
  };
  $('#go').onclick=find;$('#q').onkeydown=e=>{if(e.key==='Enter')find()};
 }
@@ -310,34 +459,32 @@ function authorButtons(on,sel=''){
  v.querySelectorAll('#aus .chip:not(#more)').forEach(b=>b.onclick=()=>choose(b.textContent===sel?'':b.textContent));
  $('#more').onclick=()=>{
   const mine=authors().filter(a=>!AUTHORS.includes(a)),d=document.createElement('div');d.id='sheet';
-  d.innerHTML=`<div class="card" role="dialog" aria-modal="true" aria-label="Otro autor"><h2>Otro autor</h2><div class="row">${mine.map(a=>`<button class="chip">${esc(a)}</button>`).join('')}</div><input id="other" class="wide" style="background:var(--bg)" placeholder="Escribe un nombre nuevo" aria-label="Nombre del autor"><button class="p wide" id="addau">Añadir</button><button class="wide" id="shut">Cerrar</button></div>`;
+  d.innerHTML=`<div class="card" role="dialog" aria-modal="true" aria-label="Otro autor"><h2>Otro autor</h2><div class="row">${mine.map(a=>`<button class="chip">${esc(a)}</button>`).join('')}</div><input id="other" class="wide" placeholder="Escribe un nombre nuevo" aria-label="Nombre del autor"><button class="p wide" id="addau">Añadir</button><button class="wide b3" id="shut">Cerrar</button></div>`;
   document.body.append(d);d.onclick=e=>{if(e.target===d)d.remove()};$('#shut').onclick=()=>d.remove();
   d.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{d.remove();choose(b.textContent)});
-  $('#addau').onclick=()=>{const n=$('#other').value.trim();if(!n)return toast('Escribe el nombre del autor');
+  $('#addau').onclick=()=>{const n=$('#other').value.trim();if(!n)return toast('Escribe el nombre del autor','err');
    const a=authors().find(x=>x.toLowerCase()===n.toLowerCase())||VOC.canon(n);if(!AUTHORS.includes(a))set('authors',[...new Set([...get('authors',[]),a])]);d.remove();choose(a)};
  };
 }
 function keepWord(w,s,a){set('book',[{w,s,a},...get('book',[]).filter(x=>x.w!==w||(x.a||'')!==a)])}
 /* Cuaderno (las palabras se guardan de más nueva a más antigua) */
 function book(){
- const all=get('book',[]),order=()=>get('order','date'),who=x=>x.a||'Sin autor';
- v.innerHTML=`${head('book','Mi cuaderno')}<div class="card">${all.length?`<input type="search" id="find" placeholder="Buscar en latín o español" aria-label="Buscar en el cuaderno"><div class="row" style="margin-top:10px"><button data-o="date">Por fecha</button><button data-o="az">A a Z</button><button data-o="au">Por autor</button></div><div id="list"></div>`:'Aún está vacío. Guarda palabras desde el diccionario.'}</div>${all.length?(all.some(x=>!VOC.inVoc(x))?'<button class="p wide" id="tov">Llevar todo el cuaderno a Vocabula</button>':'')+'<button class="wide" id="pdf">Exportar en PDF</button><button class="wide" id="del">Eliminar todo el cuaderno</button>':''}`;
- if(!all.length)return;
+ const all=get('book',[]),order=()=>get('order','date'),who=x=>x.a||'Sin autor',faltan=all.filter(x=>!VOC.inVoc(x));
+ v.innerHTML=`${head('book','Mi cuaderno',all.length?PTS:'')}<div class="card">${all.length?`<input type="search" id="find" placeholder="Buscar en latín o español" aria-label="Buscar en el cuaderno"><div style="margin:12px 0 4px">${seg('orden',[['date','Recientes'],['az','A a Z'],['au','Autor']],order(),'Orden')}</div><div id="list"></div>`:vacio('tabla','Tu cuaderno está vacío. Guarda palabras desde el diccionario o mientras traduces.','<button class="p" id="ird">Abrir el diccionario</button>')}</div>${faltan.length?`<button class="p wide" id="tov">Llevar ${faltan.length===1?'la palabra nueva':faltan.length+' palabras'} a Vocabula</button>`:''}`;
+ if(!all.length){$('#ird').onclick=()=>dict();return}
  const abc=(a,b)=>a.w.localeCompare(b.w,'la',{sensitivity:'base'});
  const sorted=()=>order()==='az'?[...all].sort(abc):order()==='au'?[...all].sort((a,b)=>who(a).localeCompare(who(b),'es')||abc(a,b)):all;
  const norm=t=>plain(t).toLowerCase();
+ const quita=x=>{const i=ID.book(x);set('book',get('book',[]).filter(y=>ID.book(y)!==i));const y=scrollY;book();scrollTo(0,y);toast(`«${x.w}» ya no está en tu cuaderno`,'',{t:'Deshacer',f:()=>{set('book',[{w:x.w,s:x.s,a:x.a},...get('book',[]).filter(z=>ID.book(z)!==i)]);if(document.body.dataset.s==='book')book()}})};
  const list=()=>{
   const q=norm($('#find').value.trim()),f=sorted().filter(x=>norm(x.w+' '+x.s+' '+who(x)).includes(q));
-  $('#list').innerHTML=f.map((x,n)=>`${order()==='au'&&(!n||who(f[n-1])!==who(x))?`<h2 style="margin-top:20px"><span class="autor">${esc(who(x))}</span></h2>`:''}<details style="margin-top:14px"><summary><b>${esc(x.w)}</b><small>${x.a?'Visto en un texto de <span class="autor">'+esc(x.a)+'</span>':'Sin autor'}</small></summary>${esc(x.s)}<br><div class="row" style="justify-content:flex-start;margin-top:8px">${VOC.inVoc(x)?'<small style="align-self:center">En Vocabula</small>':`<button data-v="${all.indexOf(x)}">Llevar a Vocabula</button>`}<button data-i="${all.indexOf(x)}">Quitar</button></div></details>`).join('')||'<p style="margin-top:14px">No hay palabras que coincidan.</p>';
-  v.querySelectorAll('[data-v]').forEach(e=>e.onclick=()=>VOC.fromBook([all[e.dataset.v]]));
-  v.querySelectorAll('[data-i]').forEach(e=>e.onclick=()=>{const i=ID.book(all[e.dataset.i]);set('book',get('book',[]).filter(x=>ID.book(x)!==i));book()});
-  v.querySelectorAll('[data-o]').forEach(e=>{const on=e.dataset.o===order();e.classList.toggle('p',on);e.setAttribute('aria-pressed',on);e.style.background=on?'':'var(--bg)'});
+  $('#list').innerHTML=f.map((x,n)=>`${order()==='au'&&(!n||who(f[n-1])!==who(x))?`<h2 style="margin:22px 0 6px"><span class="autor">${esc(who(x))}</span></h2>`:''}<div class="cx" style="display:flex;gap:6px;align-items:flex-start"><div style="flex:1;min-width:0;overflow-wrap:anywhere"><b lang="la">${esc(x.w)}</b>${order()!=='au'&&x.a?`<small style="display:inline"> <span class="autor">${esc(x.a)}</span></small>`:''}<p class="sub2">${esc(x.s)}</p></div><button class="ib b3" data-i="${all.indexOf(x)}" aria-label="Acciones de ${esc(x.w)}" aria-haspopup="menu">${ico('puntos')}</button></div>`).join('')||'<p style="margin-top:14px">No hay palabras que coincidan.</p>';
+  v.querySelectorAll('[data-i]').forEach(e=>e.onclick=()=>{const x=all[e.dataset.i];menu(e,[VOC.inVoc(x)?{t:'Ver en Vocabula',i:'voc',f:()=>VOC.busca(x.w)}:{t:'Llevar a Vocabula',i:'voc',f:()=>VOC.fromBook([x])},{t:'Consultar en el diccionario',i:'buscar',f:()=>{dict(x.w);$('#go').click()}},{t:'Quitar del cuaderno',i:'borrar',x:1,f:()=>quita(x)}])});
  };
- v.querySelectorAll('[data-o]').forEach(e=>e.onclick=()=>{set('order',e.dataset.o);list()});
+ onSeg('orden',x=>{set('order',x);list()});
  $('#find').oninput=list;list();
- $('#pdf').onclick=e=>exportPdf([['Latine: mi cuaderno',true],...sorted().flatMap(w=>[[w.w+(w.a?' ('+w.a+')':''),true],[w.s||'']])],e.target,'latine-cuaderno.pdf');
- if($('#tov'))$('#tov').onclick=()=>VOC.fromBook(all.filter(x=>!VOC.inVoc(x)));
- let sure=false;$('#del').onclick=e=>{if(!sure){sure=true;e.target.textContent='Pulsa otra vez para borrar todo';return}set('book',[]);book()};
+ if($('#tov'))$('#tov').onclick=()=>VOC.fromBook(faltan);
+ $('#acc').onclick=e=>menu(e.currentTarget,[{t:'Exportar en PDF',i:'baja',s:'En el orden que ves',f:()=>exportPdf([['Latine: mi cuaderno',true],...sorted().flatMap(w=>[[w.w+(w.a?' ('+w.a+')':''),true],[w.s||'']])],null,'latine-cuaderno.pdf')},{t:'Vaciar el cuaderno',i:'borrar',x:1,f:()=>confirma('¿Vaciar el cuaderno?',`Se borrarán ${all.length===1?'la palabra guardada':'las '+all.length+' palabras'} en todos tus dispositivos. Tu léxico de Vocabula no cambia.`,'Vaciar',()=>{set('book',[]);book();toast('Cuaderno vaciado')})}]);
 }
 
 /* Prácticas de traducción */
@@ -379,17 +526,15 @@ async function gemini(key,text,show,quick,x={}){
 async function load(file,then){
  try{const d=JSON.parse(await file.text()),n=Array.isArray(d)?d:d.bank;
   if(!Array.isArray(n)||!n.every(x=>x.id&&x.la&&x.es))throw 0;
-  set('bank',[...get('bank',[]).filter(x=>!n.some(y=>y.id===x.id)),...n]);if(d.key)put('key',d.key);toast('Latine ya está preparada');then()}
- catch(err){toast('Ese archivo no es válido')}
+  set('bank',[...get('bank',[]).filter(x=>!n.some(y=>y.id===x.id)),...n]);if(d.key)put('key',d.key);toast('Latine ya está preparada','ok');then()}
+ catch(err){toast('Ese archivo no es válido','err')}
 }
 /* Tocar una palabra del texto latino: significado en contexto y guardar */
 const tap=t=>esc(t).replace(/\p{L}+/gu,w=>`<span class="lw" role="button" tabindex="0">${w}</span>`);
 async function lookup(el){
- const w=el.textContent,ctx=el.parentElement.textContent;
- $('#sheet')?.remove();
- const d=document.createElement('div');d.id='sheet';d.onclick=e=>{if(e.target===d)d.remove()};
- d.innerHTML=`<div class="card" role="dialog" aria-modal="true" aria-label="Significado"><h2>${esc(w)}</h2><p id="mean" aria-live="polite">Buscando…</p><button class="p wide" id="tovoc">Añadir a Vocabula</button><button class="wide" id="keep" style="background:var(--bg)" disabled>Guardar en mi cuaderno</button><button class="wide" id="shut">Cerrar</button></div>`;
- document.body.append(d);$('#shut').onclick=()=>d.remove();
+ const w=el.textContent,ctx=(el.closest('[lang=la]')||el.parentElement).textContent;
+ const d=hojaBase(`<div class="cinta"><h2 class="lat" style="font-size:1.9rem">${esc(w)}</h2><button class="ib b3" id="shut" aria-label="Cerrar">${ico('cerrar')}</button></div><p id="mean" aria-live="polite">Buscando…</p><button class="p wide" id="tovoc" style="margin-top:18px">Añadir a Vocabula</button><button class="wide" id="keep" disabled>Guardar en mi cuaderno</button>`,'Significado');
+ $('#shut').onclick=()=>d.remove();
  const where={...place};d.querySelector('#tovoc').onclick=()=>VOC.capture(w,{...where,ctx});
  const m=d.querySelector('#mean'),btn=d.querySelector('#keep');
  try{
@@ -398,8 +543,8 @@ async function lookup(el){
   if(!s){const a=await entry(plain(w).toLowerCase()),more=[...a];for(const l of [...new Set(a.flatMap(x=>x.lemmas.map(plain)))].slice(0,2))more.push(...await entry(l));s=(await Promise.all([...new Set(more.flatMap(x=>x.means))].slice(0,3).map(es))).join('; ')}
   if(!s)throw 0;
   m.textContent=s.trim();btn.disabled=false;
-  const from=where.autor||'';btn.textContent='Guardar en mi cuaderno'+(from?' ('+from+')':'');
-  btn.onclick=()=>{keepWord(w.toLowerCase(),s.trim(),from);btn.textContent='Guardada en mi cuaderno';btn.disabled=true};
+  const from=where.autor||'';
+  btn.onclick=()=>{keepWord(w.toLowerCase(),s.trim(),from);btn.innerHTML=ico('ok')+'Guardada en mi cuaderno';btn.disabled=true};
  }catch(e){m.textContent='No he podido encontrar el significado. Toca la palabra otra vez para reintentar.'}
 }
 document.addEventListener('click',e=>{if(e.target.classList.contains('lw'))lookup(e.target)});
@@ -407,31 +552,33 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.c
 function prac(){
  clearInterval(clock);
  if(run)return exercise();
- const B=get('bank',[]),H=get('hist',[]);
- v.innerHTML=`${head('prac','Traducción')}<div class="card" id="prac0">${B.length?`<h2>Elige la extensión</h2><div class="row">${['corta','media','larga'].map(n=>`<button class="p" data-l="${n}">${n}</button>`).join('')}</div><label class="chk"><input type="checkbox" id="exm" ${get('simu',{}).on?'checked':''}><span><b>Simulacro sin diccionario</b><small>No podrás consultar palabras y el tiempo corre hacia atrás.</small></span></label><label class="chk" id="exl" ${get('simu',{}).on?'':'hidden'}><span>Minutos</span><input type="number" id="exn" min="5" max="300" value="${get('simu',{}).n||60}" style="width:110px"></label>`:'<h2>Carga tu banco de textos</h2>'}<small style="margin-top:16px">${B.length?B.length+(B.length===1?' fragmento cargado.':' fragmentos cargados.'):'Carga tus datos en Ajustes (arriba a la derecha).'}</small></div>
- <div class="card"><h2>Prácticas anteriores</h2>${H.length?H.map((x,i)=>`<div style="display:flex;gap:8px;margin-top:10px"><button style="flex:1;min-width:0;background:var(--bg)" data-h="${i}">${new Date(x.date).toLocaleDateString('es-ES')}, ${esc(ref(x.f))}</button><button style="background:var(--bg)" data-x="${i}" aria-label="Borrar esta práctica">Borrar</button></div>`).join(''):'Todavía no has guardado ninguna.'}</div>${errores(H)}`;
- const simu=()=>put('simu',{on:$('#exm').checked,n:Math.min(300,Math.max(5,+$('#exn').value||60))});
- if($('#exm')){$('#exm').onchange=()=>{$('#exl').hidden=!$('#exm').checked;simu()};$('#exn').onchange=simu}
- v.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{
-  const all=B.filter(x=>x.len===b.dataset.l),fresh=all.filter(x=>!H.some(y=>y.f.id===x.id)),pool=fresh.length?fresh:all;
-  if(!pool.length)return toast('No hay fragmentos de esa extensión');
+ const B=get('bank',[]),H=get('hist',[]),S={l:'corta',n:60,...get('simu',{})},cu=l=>B.filter(x=>x.len===l).length;
+ v.innerHTML=`${head('prac','Traducción')}<div class="card" id="prac0">${B.length?`<h2>Nueva práctica</h2><small style="margin:0 0 8px">Extensión</small>${seg('ext',['corta','media','larga'].map(n=>[n,n[0].toUpperCase()+n.slice(1),cu(n)+(cu(n)===1?' texto':' textos')]),S.l,'Extensión')}<label class="chk"><input type="checkbox" id="exm" ${S.on?'checked':''}><span><b>Simulacro sin diccionario</b><small>No podrás consultar palabras y el tiempo corre hacia atrás.</small></span></label><label class="chk" id="exl" ${S.on?'':'hidden'}><span style="flex:1">Minutos</span><input type="number" id="exn" min="5" max="300" value="${S.n}" style="width:110px"></label><button class="p wide" id="emp" style="margin-top:18px">Empezar a traducir</button>`:vacio('tintero','Carga tu banco de textos (mis-datos-latine.json) para practicar con fragmentos y su traducción de referencia.',`<label class="p fl">${ico('sube')}Cargar mi banco<input type="file" id="cb" accept=".json,application/json"></label>`)}</div>
+ <div class="card"><h2>Prácticas anteriores</h2>${H.length?H.map((x,i)=>`<div class="par2"><button class="li" data-h="${i}"><span><b>${esc(ref(x.f))}</b><small>${new Date(x.date).toLocaleDateString('es-ES',{day:'numeric',month:'long'})} · ${mmss(x.secs)}${x.ex?' · simulacro':''} · ${x.fb?'corregida':'sin corregir'}</small></span></button><button class="ib b3" data-bo="${i}" aria-label="Borrar la práctica de ${esc(ref(x.f))}">${ico('borrar')}</button></div>`).join(''):B.length?vacio('tintero','Aquí se guardarán tus traducciones con su corrección.'):'<p>Todavía no has guardado ninguna.</p>'}</div>${errores(H)}`;
+ const simu=()=>put('simu',{on:$('#exm').checked,n:Math.min(300,Math.max(5,+$('#exn').value||60)),l:S.l});
+ if($('#exm')){$('#exm').onchange=()=>{$('#exl').hidden=!$('#exm').checked;simu()};$('#exn').onchange=simu;onSeg('ext',x=>{S.l=x;simu()})}
+ if($('#cb'))$('#cb').onchange=e=>load(e.target.files[0],prac);
+ if($('#emp'))$('#emp').onclick=()=>{
+  const all=B.filter(x=>x.len===S.l),fresh=all.filter(x=>!H.some(y=>y.f.id===x.id)),pool=fresh.length?fresh:all;
+  if(!pool.length)return toast('No hay fragmentos de esa extensión','err');simu();
   run={f:pool[Math.floor(Math.random()*pool.length)],t0:Date.now(),text:'',...($('#exm').checked&&{ex:get('simu',{}).n||60})};set('run',run);exercise();
- });
- v.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent='¿Seguro?';b.classList.add('p');b.style.background='';return}const i=H[+b.dataset.x].date;set('hist',get('hist',[]).filter(x=>x.date!==i));prac()});
+ };
+ v.querySelectorAll("[data-bo]").forEach(b=>b.onclick=()=>{const x=H[+b.dataset.bo];confirma('¿Borrar esta práctica?',`${ref(x.f)}, del ${new Date(x.date).toLocaleDateString('es-ES')}. Se perderán tu traducción y su corrección.`,'Borrar',()=>{set('hist',get('hist',[]).filter(y=>y.date!==x.date));prac();toast('Práctica borrada')})});
  v.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>report(+b.dataset.h));
 }
 const title=f=>`<h2>${esc(ref(f))}</h2><small>${esc(f.ctx)}</small>`;
 function exercise(){
  clearInterval(clock);const f=run.f;place=placeOf(f);
- v.innerHTML=`${head('prac','Traduce')}<div class="card">${title(f)}<p style="margin-top:12px;line-height:2" lang="la">${run.ex?esc(f.la):tap(f.la)}</p><small>${run.ex?`Simulacro de ${run.ex} minutos, sin diccionario.`:'Toca una palabra para ver su significado y guardarla.'}</small></div><div class="card"><h2 id="cr" style="text-align:center"></h2><textarea id="tr" aria-label="Mi traducción" placeholder="Escribe aquí tu traducción">${esc(run.text)}</textarea><button class="p wide" id="send">Enviar</button><button class="wide" id="no">Descartar</button></div>`;
+ v.innerHTML=`${head('prac','Traduce')}<div class="card">${title(f)}<div style="margin-top:14px">${latin(f.la,run.ex?esc:tap,f.pas)}</div><small style="margin-top:12px">${run.ex?`Simulacro de ${run.ex} minutos, sin diccionario.`:'Toca una palabra para ver su significado y guardarla.'}</small></div><div class="card"><div class="cinta"><h2>Tu traducción</h2><span class="crono" id="cr"></span></div><textarea id="tr" aria-label="Mi traducción" placeholder="Escribe aquí tu traducción">${esc(run.text)}</textarea><button class="p wide" id="send">Terminar y corregir</button><button class="b3 wide" id="no">Descartar</button><small style="text-align:center">Se guarda sola mientras escribes.</small></div>`;
  const t=()=>{if(!$('#cr')||!run)return clearInterval(clock);const s=Math.round((Date.now()-run.t0)/1000);
   if(!run.ex)return $('#cr').textContent=mmss(s);
-  const q=run.ex*60-s;$('#cr').textContent=q>0?mmss(q):'Tiempo agotado';if(q<=0&&!$('#tr').disabled){$('#tr').disabled=true;toast('Se ha acabado el tiempo. Envía tu traducción.')}};t();clock=setInterval(t,1000);
+  const q=run.ex*60-s;$('#cr').textContent=q>0?mmss(q):'Tiempo agotado';if(q<=0&&!$('#tr').disabled){$('#tr').disabled=true;toast('Se ha acabado el tiempo. Termina para ver la corrección.')}};t();clock=setInterval(t,1000);
  $('#tr').oninput=e=>{if(!run)return;run.text=e.target.value;set('run',run)};
- let sure=false;$('#no').onclick=e=>{if(run?.text.trim()&&!sure){sure=true;e.target.textContent='Pulsa otra vez para descartar tu traducción';return}run=null;set('run',false);clearInterval(clock);prac()};
+ const fuera=()=>{run=null;set('run',false);clearInterval(clock);prac()};
+ $('#no').onclick=()=>run?.text.trim()?confirma('¿Descartar esta traducción?','Perderás lo que has escrito.','Descartar',fuera):fuera();
  $('#send').onclick=()=>{
   if(!run)return prac();
-  if(!run.text.trim())return toast('Escribe tu traducción antes de enviar');
+  if(!run.text.trim())return toast('Escribe tu traducción antes de terminar','err');
   set('hist',[{f,date:Date.now(),secs:run.ex?Math.min(run.ex*60,Math.round((Date.now()-run.t0)/1000)):Math.round((Date.now()-run.t0)/1000),text:run.text,fb:'',...(run.ex&&{ex:run.ex})},...get('hist',[])]);run=null;set('run',false);clearInterval(clock);report(0);if(get('key',''))$('#ai').click();
  };
 }
@@ -445,26 +592,27 @@ function errores(H){
 }
 function report(i){
  const H=get('hist',[]),x=H[i],f=x.f;place=placeOf(f);
- v.innerHTML=`${head('prac','Informe')}<div class="card">${title(f)}<p style="margin-top:10px">Tiempo: ${mmss(x.secs)}${x.ex?` (simulacro de ${x.ex} min)`:''}</p></div>${[['Texto latino',f.la],['Mi traducción',x.text],['Traducción de referencia',f.es]].map(s=>`<div class="card"><h2>${s[0]}</h2><p style="white-space:pre-wrap;${s[0]==='Texto latino'?'line-height:2':''}">${s[0]==='Texto latino'?tap(s[1]):esc(s[1])}</p></div>`).join('')}
- <div class="card"><h2>Corrección</h2><div ${get('key','')?'hidden':''} id="kb"><small>Pega tu clave de Google AI Studio</small><input type="password" id="key" autocomplete="off" aria-label="Clave de API"></div><p id="fb" aria-live="polite" style="white-space:pre-wrap">${esc(x.fb)}</p><button class="p wide" id="ai">${x.fb?'Volver a corregir':'Corregir'}</button></div><button class="p wide" id="xv">Extraer vocabulario de este texto</button><button class="wide" id="pp">Descargar PDF</button><button class="wide" id="bk">Volver a prácticas</button>`;
+ v.innerHTML=`${head('prac','Informe',PTS)}<div class="card">${title(f)}<p class="sub2">Tiempo: ${mmss(x.secs)}${x.ex?` (simulacro de ${x.ex} min)`:''}</p><div style="margin-top:14px">${latin(f.la,tap,f.pas)}</div></div>
+ <div class="card">${seg('ver',[['t','Mi traducción'],['r','Referencia']],'t','Traducción')}<p id="tt" style="white-space:pre-wrap;margin-top:16px;line-height:1.6"></p></div>
+ <div class="card"><h2>Corrección</h2><div ${get('key','')?'hidden':''} id="kb"><small>Pega tu clave de Google AI Studio</small><input type="password" id="key" autocomplete="off" aria-label="Clave de API"></div><p id="fb" aria-live="polite" style="white-space:pre-wrap;line-height:1.6">${esc(x.fb)}</p><div class="fila"><button class="${x.fb?'':'p'}" id="ai">${x.fb?'Volver a corregir':'Corregir'}</button><button class="${x.fb?'p':''}" id="xv">Extraer vocabulario</button></div></div>`;
+ const ver=k=>$('#tt').textContent=k==='t'?x.text:f.es;ver('t');onSeg('ver',ver);
  const q=`Actúa como corrector de una oposición de Latín de secundaria. Corrige mi traducción comparándola con el original (la referencia es orientativa y puede tener erratas). Distingue errores graves y leves, explica cada uno (morfología, sintaxis, léxico, estilo), di qué mejorar y cambiar, propón una versión corregida y una nota orientativa.\n\n${ref(f)}\nLATÍN:\n${f.la}\n\nMI TRADUCCIÓN:\n${x.text}\n\nREFERENCIA:\n${f.es}`;
  $('#xv').onclick=()=>VOC.fromPractice(f);
  $('#ai').onclick=async e=>{
-  const k=$('#key').value.trim()||get('key','');if(!k){$('#kb').hidden=false;return toast('Falta la clave')}
-  const b=e.target,out=$('#fb');b.disabled=true;let s=0;
-  const tic=setInterval(()=>b.textContent=`Corrigiendo… ${++s} s`,1000);b.textContent='Corrigiendo…';
-  try{const raw=await gemini(k,q+'\n\nResponde en español, en texto plano sin Markdown, de forma concisa (máximo 350 palabras).'+ERR_ASK,t=>out.textContent=t.split('#ERR')[0]);put('key',k);const [t,er]=splitErr(raw);x.fb=t;out.textContent=t;const now=get('hist',[]);const y=now.find(z=>z.date===x.date);if(y){y.fb=t;if(er)y.err=er;set('hist',now)}b.textContent='Volver a corregir'}
-  catch(err){out.textContent=x.fb;b.textContent='Corregir';if(err.badKey){put('key','');$('#kb').hidden=false;$('#key').value=''}toast(err.name==='AbortError'?'Google tarda demasiado. Vuelve a intentarlo':err instanceof TypeError?'No se pudo conectar':err.message)}
-  clearInterval(tic);b.disabled=false;
+  const k=$('#key').value.trim()||get('key','');if(!k){$('#kb').hidden=false;$('#key').focus();return toast('Falta la clave de Google AI Studio','err')}
+  const b=e.currentTarget,out=$('#fb'),fin=carga(b,'Corrigiendo…');let s=0;
+  const tic=setInterval(()=>b.lastChild.textContent=`Corrigiendo… ${++s} s`,1000);let bien=!!x.fb;
+  try{const raw=await gemini(k,q+'\n\nResponde en español, en texto plano sin Markdown, de forma concisa (máximo 350 palabras).'+ERR_ASK,t=>out.textContent=t.split('#ERR')[0]);put('key',k);const [t,er]=splitErr(raw);x.fb=t;out.textContent=t;const now=get('hist',[]);const y=now.find(z=>z.date===x.date);if(y){y.fb=t;if(er)y.err=er;set('hist',now)}bien=true;b.classList.remove('p');$('#xv')?.classList.add('p')}
+  catch(err){out.textContent=x.fb;if(err.badKey){put('key','');if($('#kb')){$('#kb').hidden=false;$('#key').value=''}}toast(err.name==='AbortError'?'Google tarda demasiado. Vuelve a intentarlo':err instanceof TypeError?'No se pudo conectar':err.message,'err')}
+  clearInterval(tic);fin(bien?'Volver a corregir':'Corregir');
  };
- $('#pp').onclick=e=>exportPdf([[ref(f),true],['Tiempo: '+mmss(x.secs)],['Texto latino',true],[f.la],['Mi traducción',true],[x.text],['Traducción de referencia',true],[f.es],['Informe del corrector',true],[x.fb||'Sin informe todavía.']],e.target,'latine-practica.pdf');
- $('#bk').onclick=prac;
+ $('#acc').onclick=e=>menu(e.currentTarget,[{t:'Descargar en PDF',i:'baja',s:'Texto, traducción y corrección',f:()=>exportPdf([[ref(f),true],['Tiempo: '+mmss(x.secs)],['Texto latino',true],[f.la],['Mi traducción',true],[x.text],['Traducción de referencia',true],[f.es],['Informe del corrector',true],[x.fb||'Sin informe todavía.']],null,'latine-practica.pdf')},{t:'Todas mis prácticas',i:'prac',f:prac},{t:'Borrar esta práctica',i:'borrar',x:1,f:()=>confirma('¿Borrar esta práctica?','Se perderán tu traducción y su corrección.','Borrar',()=>{set('hist',get('hist',[]).filter(y=>y.date!==x.date));prac();toast('Práctica borrada')})}]);
  back=prac;
 }
 
 /* PDF: páginas A4 dibujadas con la fuente elegida, 12 pt */
 async function exportPdf(blocks,btn,name){
- const f=get('font','Nunito'),K=3,label=btn.textContent;btn.textContent='Preparando…';btn.disabled=true;
+ const f=get('font','Nunito'),K=3;toast('Preparando el PDF…');
  try{await Promise.all([document.fonts.load(`36px '${f}'`),document.fonts.load(`bold 36px '${f}'`)])}catch(e){}
  const pages=[];let c,x,y;
  const page=()=>{c=document.createElement('canvas');c.width=595*K;c.height=842*K;x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#222';pages.push(c);y=60*K};
@@ -488,7 +636,7 @@ async function exportPdf(blocks,btn,name){
  const down=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;document.body.append(a);a.click();a.remove()};
  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
  if(ios&&navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]})}catch(e){if(e.name!=='AbortError')down()}}else down();
- btn.textContent=label;btn.disabled=false;
+ toast('PDF listo','ok');
 }
 
 /* Pomodoro */
@@ -540,7 +688,6 @@ function toggle(){
  }
  tick();
 }
-function toast(t){const d=document.createElement('div');d.className='toast';d.setAttribute('role','alert');d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),6000)}
 let ac;
 function chime(){if(!ac)return;[880,1175].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.35;o.frequency.value=f;g.gain.setValueAtTime(.3,t);g.gain.exponentialRampToValueAtTime(.001,t+1);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+1)})}
 /* Reproductor: se queda cargado al cambiar de pantalla para que la música no se corte */
@@ -568,11 +715,10 @@ function notify(){
 }
 au.ontimeupdate=()=>tick();
 function timer(){
- v.innerHTML=`${head('timer','Pomodoro')}<div class="card" style="text-align:center"><h2 id="m"></h2><div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" stroke="var(--bg)"/><circle id="arc" cx="60" cy="60" r="54" stroke="#7fb277" stroke-linecap="round" pathLength="100" stroke-dasharray="100"/></svg><div class="time" id="t"></div></div><button class="p wide" id="s"></button>${/iPhone|iPad/.test(navigator.userAgent)?'<button class="wide" id="nat" style="background:var(--bg)">Empezar con temporizador del iPhone</button>':''}<div class="row" style="margin-top:10px">${names.map((n,i)=>`<button data-m="${i}">${mins[i]} min</button>`).join('')}</div><small id="c" style="margin-top:12px"></small></div>
-`;
+ v.innerHTML=`${head('timer','Pomodoro')}<div class="card" style="text-align:center">${seg('modo',["Estudio","Pausa","Pausa larga"].map((n,i)=>[i,n,mins[i]+" min"]),mode,'Modo')}<h2 id="m" style="margin-top:18px"></h2><div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" stroke="var(--line)"/><circle id="arc" cx="60" cy="60" r="54" stroke="var(--p1)" stroke-linecap="round" pathLength="100" stroke-dasharray="100"/></svg><div class="time" id="t"></div></div><button class="p wide" id="s"></button>${/iPhone|iPad/.test(navigator.userAgent)?`<button class="wide" id="nat">${ico('reloj')}Usar el temporizador del iPhone</button>`:''}<small id="c" style="margin-top:14px"></small></div>`;
  $('#s').onclick=toggle;
  if($('#nat'))$('#nat').onclick=()=>{const min=Math.max(1,Math.ceil(left/60));if(!end)toggle();location.href='shortcuts://run-shortcut?name=Latine&input=text&text='+min};
- v.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{au.pause();change(+b.dataset.m)});
+ onSeg('modo',x=>{au.pause();change(+x)});
  tick();
 }
 setInterval(tick,500);
@@ -648,12 +794,12 @@ Fuentes: arqueología, epigrafía, paleografía, numismática y codicología
 Pervivencia del mundo grecorromano en las comunidades autónomas`.split('\n');
 const ST={e:'Por estudiar',r:'Por repasar',h:'Estudiado'};
 function temas(){
- const L=get('temas',[]),state=new Map(L.map(x=>[x.n,x.s])),c=s=>L.filter(x=>x.s===s).length;
- v.innerHTML=`${head('temas','Temas')}<div class="temas">${TT.map((_,i)=>`<button class="tm ${state.get(i+1)||''}" data-n="${i+1}" aria-label="Tema ${i+1}, ${ST[state.get(i+1)]||'sin marcar'}">${i+1}</button>`).join('')}</div><div class="card sum">${(()=>{const e=c('e'),r=c('r'),d=c('h'),total=e+r+d,done=r+d,pct=total?done/total*100:0;return [['Total seleccionados',total],['Por estudiar',e],['Por repasar',r],['Estudiados',d],['Total ya estudiados',done+' de '+total],['Pendientes',e],['Progreso',pct.toFixed(1).replace('.',',')+' %']].map(x=>`<p><span>${x[0]}</span><b>${x[1]}</b></p>`).join('')+`<div class="bar" role="progressbar" aria-label="Progreso de mis temas" aria-valuenow="${done}" aria-valuemin="0" aria-valuemax="${total}"><i style="width:${pct}%"></i></div>`})()}</div>`;
+ const L=get('temas',[]),state=new Map(L.map(x=>[x.n,x.s])),c=s=>L.filter(x=>x.s===s).length,e=c('e'),r=c('r'),h=c('h'),total=e+r+h,done=r+h,pct=total?done/total*100:0;
+ v.innerHTML=`${head('temas','Temas')}<div class="card sum"><div class="cinta"><h2>${total?`${done} de ${total} estudiados`:'Marca los temas que vas a llevar'}</h2><b>${pct.toFixed(1).replace('.',',')} %</b></div><div class="bar" style="margin:0" role="progressbar" aria-label="Progreso de mis temas" aria-valuenow="${done}" aria-valuemin="0" aria-valuemax="${total||1}"><i style="width:${pct}%"></i></div><small style="margin-top:12px">${total?`${e} por estudiar, ${r} por repasar y ${h} ${h===1?'terminado':'terminados'}.`:'Toca un número para ver el título y marcar su estado.'}</small></div>
+ <div class="legt"><span><i class="e"></i>Por estudiar</span><span><i class="r"></i>Por repasar</span><span><i class="h"></i>Estudiado</span></div><div class="temas">${TT.map((_,i)=>`<button class="tm ${state.get(i+1)||''}" data-n="${i+1}" title="${esc(TT[i])}" aria-label="Tema ${i+1}, ${ST[state.get(i+1)]||'sin marcar'}">${i+1}</button>`).join('')}</div>`;
  v.querySelectorAll('.tm').forEach(b=>b.onclick=()=>{
-  const n=+b.dataset.n,d=document.createElement('div');d.id='sheet';
-  d.innerHTML=`<div class="card" role="dialog" aria-modal="true"><small>Tema ${n}</small><h2>${esc(TT[n-1])}</h2>${Object.entries(ST).map(([k,t])=>`<button class="wide tm-o ${k}" data-s="${k}" aria-pressed="${state.get(n)===k}">${t}${state.get(n)===k?' ✓':''}</button>`).join('')}<button class="wide" data-s="">Sin marcar</button></div>`;
-  document.body.append(d);d.onclick=e=>{if(e.target===d)d.remove()};
+  const n=+b.dataset.n,s=state.get(n)||'',d=hojaBase(`<div class="cinta"><small>Tema ${n}</small><button class="ib b3" id="shut" aria-label="Cerrar">${ico('cerrar')}</button></div><h2>${esc(TT[n-1])}</h2>${Object.entries(ST).map(([k,t])=>`<button class="wide tm-o ${k}" data-s="${k}" aria-pressed="${s===k}"><i></i>${t}${s===k?ico('ok'):''}</button>`).join('')}${s?'<button class="wide b3" data-s="">Quitar la marca</button>':''}`,'Tema '+n);
+  d.querySelector('#shut').onclick=()=>d.remove();
   d.querySelectorAll('[data-s]').forEach(o=>o.onclick=()=>{const y=scrollY,now=get('temas',[]).filter(x=>x.n!==n);if(o.dataset.s)now.push({n,s:o.dataset.s});set('temas',now);temas();scrollTo(0,y)});
  });
 }
@@ -734,7 +880,7 @@ async function sync(tell){
    }catch(e){if((e===409||e===422)&&n<3){late=true;continue}throw e}
   }
   if(rev===start){put('dirty',false);status('Sincronizado')}else again=true;
-  if(tell)toast('Sincronizado');
+  if(tell)toast('Todo sincronizado','ok');
  }catch(e){
   status(!navigator.onLine?'Sin conexión':e instanceof SyntaxError?'Error: fichero dañado':'Error de sincronización');
   if(tell||e===401)toast(e===401?'GitHub rechaza la clave: puede haber caducado':e===403||e===404?'Revisa usuario, repositorio latine-datos y permisos':e instanceof SyntaxError?'Un fichero de tu repositorio está dañado. No lo he sobrescrito: recupera la versión anterior en el historial de GitHub':'No se ha podido sincronizar. Tus cambios siguen guardados aquí y lo reintentaré');
@@ -752,28 +898,31 @@ async function restore(file){
  try{const d=file instanceof Blob?JSON.parse(await file.text()):file;if(!d.prefs||!Array.isArray(d.book))throw 0;
   for(const k of ['book','hist','temas']){const have=new Set(get(k,[]).map(ID[k]));set(k,[...get(k,[]),...(d[k]||[]).filter(o=>!have.has(ID[k](o)))])}
   const have=new Set(get('bank',[]).map(x=>x.id));set('bank',[...get('bank',[]),...(d.bank||[]).filter(x=>!have.has(x.id))]);
-  VOC.restore(d.voc);toast('Copia restaurada: se ha añadido lo que faltaba')}catch(e){toast('Ese archivo no es una copia válida')}
+  VOC.restore(d.voc);toast('Copia restaurada: se ha añadido lo que faltaba','ok')}catch(e){toast('Ese archivo no es una copia válida','err')}
 }
 
 /* Opciones */
 function options(open=false){
- v.innerHTML=`${head('opt','Ajustes')}<div class="card"><h2>Sincronización</h2><form id="ghf" onsubmit="return false"><input id="ghu" name="username" autocomplete="username" class="wide" style="background:var(--bg)" placeholder="Tu usuario de GitHub" aria-label="Usuario de GitHub" autocapitalize="off" autocorrect="off" value="${esc(get('gh',{})?.u||'')}"><input id="ghk" name="password" autocomplete="current-password" class="wide" style="background:var(--bg)" type="password" aria-label="Clave de GitHub" placeholder="${get('gh',null)?'Clave guardada':'Pega tu clave latine-sync'}"></form><button class="p wide" id="sy">Sincronizar</button><button class="wide" id="bkp" style="background:var(--bg)">Descargar copia de seguridad</button><small style="margin:12px 0 6px">Restaurar una copia</small><input type="file" id="rst" accept=".json,application/json"><details class="sub" id="recd"><summary>Puntos de recuperación</summary><small>La app guarda aquí una copia de cada día que la usas (las últimas siete). Restaurar solo añade lo que falte; no borra nada.</small><div id="rec"></div></details></div>
- <div class="card"><h2>Inteligencia artificial</h2><small>Clave de Google AI Studio. Se guarda solo en este dispositivo: no se sincroniza ni entra en las copias.</small><input type="password" id="gk" class="wide" autocomplete="off" aria-label="Clave de Google AI Studio" placeholder="${get('key','')?'Clave guardada':'Pega tu clave'}"><button class="p wide" id="gks">Guardar y comprobar</button><button class="wide" id="wipe" style="background:var(--bg)">Borrar las claves de este dispositivo</button></div><div class="card"><h2>Preferencias</h2><button class="wide p" id="mu" style="margin-bottom:12px">${spot()?'Quitar la música del Pomodoro':'Poner la música del Pomodoro'}</button><small style="margin-bottom:6px">Mis datos (mis-datos-latine.json)</small><input type="file" id="setup" accept=".json,application/json"><button class="wide p" id="dk">Cambiar entre claro y oscuro</button><button class="wide p" id="ic">Cambiar icono</button><button class="wide p" id="di">Descargar mi icono</button><div style="margin:12px 0"><small>Tipo de letra: ${get('font','Nunito')}</small><button class="wide p" id="ed" aria-expanded="${open}">${open?'Cerrar':'Editar estilo'}</button><div ${open?'':'hidden'}>${fonts.map(f=>`<button class="wide ${f===get('font','Nunito')?'p':''}" data-f="${f}" style="font-family:'${f}';background-color:${f===get('font','Nunito')?'var(--leaf)':'var(--bg)'}">${f}: Carpe diem, niña</button>`).join('')}</div></div><small style="margin:14px 0 6px">Fecha del examen</small><input type="date" id="ex" value="${get('exam','')}"><small style="margin:14px 0 6px">Minutos: concentración, descanso corto y largo</small><div style="display:flex;gap:6px">${mins.map((n,i)=>`<input type="number" min="1" data-n="${i}" value="${n}">`).join('')}</div></div>`;
- v.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{set('font',b.dataset.f);look();options(true)});
- $('#ed').onclick=()=>options(!open);
- v.querySelectorAll('[data-n]').forEach(e=>e.onchange=()=>{mins[e.dataset.n]=Math.max(1,+e.value||1);set('mins',mins);au.pause();change(mode)});
- $('#dk').onclick=()=>{set('dark',!get('dark',false));look()};
+ const gh=get('gh',null),dark=get('dark',false),F=get('font','Nunito');
+ v.innerHTML=`${head('opt','Ajustes')}<div class="card"><h2>Sincronización</h2><small>${gh?`Cuenta de GitHub: ${esc(gh.u)}. Se sincroniza sola; este botón la fuerza.`:'Conecta tu repositorio privado latine-datos para tener lo mismo en todos tus dispositivos.'}</small><form id="ghf" onsubmit="return false"><details class="mas" style="margin-top:0" ${gh?'':'open'}><summary>Cuenta de GitHub</summary><input id="ghu" name="username" autocomplete="username" class="wide" style="margin-top:0" placeholder="Tu usuario de GitHub" aria-label="Usuario de GitHub" autocapitalize="off" autocorrect="off" value="${esc(gh?.u||'')}"><input id="ghk" name="password" autocomplete="current-password" class="wide" type="password" aria-label="Clave de GitHub" placeholder="${gh?'Clave guardada':'Pega tu clave latine-sync'}"></details></form><button class="p wide" id="sy">${ico('sync')}${gh?'Sincronizar ahora':'Conectar y sincronizar'}</button></div>
+ <div class="card"><h2>Copias y datos</h2>${li('bkp','baja','Descargar una copia','Todo lo tuyo, sin las claves')}${liF('rst','sube','Restaurar una copia','Añade lo que falte; no borra nada','.json,application/json')}${liF('setup','texto','Cargar mi banco de textos','Archivo mis-datos-latine.json','.json,application/json')}<details class="mas" style="margin-top:0" id="recd"><summary>Puntos de recuperación</summary><small>Una copia automática por cada uno de los últimos siete días de uso. Restaurar solo añade lo que falte.</small><div id="rec"></div></details></div>
+ <div class="card"><h2>Inteligencia artificial</h2><small>Clave de Google AI Studio. Se queda en este dispositivo: no se sincroniza ni entra en las copias.</small><input type="password" id="gk" style="width:100%" autocomplete="off" aria-label="Clave de Google AI Studio" placeholder="${get('key','')?'Clave guardada':'Pega tu clave'}"><div class="fila"><button id="gks">Guardar y comprobar</button>${gh||get('key','')?'<button class="b3 bx" id="wipe">Borrar mis claves</button>':''}</div></div>
+ <div class="card"><h2>Apariencia</h2>${seg('tema',[['0','Claro'],['1','Oscuro']],dark?1:0,'Tema')}<details class="mas" id="ed" ${open?'open':''}><summary>Tipo de letra<small>${esc(F)}</small></summary><div style="display:grid;gap:8px;padding-bottom:12px">${fonts.map(f=>`<button class="op" data-f="${f}" aria-pressed="${f===F}" style="font-family:'${f}';justify-content:flex-start">${f}: Carpe diem, niña</button>`).join('')}</div></details><button class="li" id="ic" style="border-top:1px solid var(--line)">${ico('imagen')}<span>Icono de la app<small>Cambiarlo o descargarlo</small></span></button></div>
+ <div class="card"><h2>Estudio</h2><label class="f" style="margin-top:0"><small>Fecha del examen</small><input type="date" id="ex" value="${get('exam','')}"></label><small style="margin:18px 0 8px">Minutos del Pomodoro</small><div class="tresn">${mins.map((n,i)=>`<label><input type="number" min="1" data-n="${i}" value="${n}"><small style="margin-top:5px">${['Concentración','Descanso','Descanso largo'][i]}</small></label>`).join('')}</div><label class="chk"><input type="checkbox" id="mu" ${spot()?'checked':''}><span><b>Música en el Pomodoro</b><small>Lista lofi de SoundCloud</small></span></label></div>`;
+ v.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{set('font',b.dataset.f);look();const y=scrollY;options(true);scrollTo(0,y)});
+ v.querySelectorAll('[data-n]').forEach(e=>e.onchange=()=>{mins[e.dataset.n]=Math.max(1,+e.value||1);set('mins',mins);au.pause();change(mode);toast('Minutos guardados','ok')});
+ onSeg('tema',x=>{set('dark',x==='1');look()});
  $('#setup').onchange=e=>load(e.target.files[0],()=>options());
- $('#di').onclick=()=>{const a=document.createElement('a');a.href=get('icon','')||'icon-512.png';a.download='icono-latine.png';document.body.append(a);a.click();a.remove()};
- $('#bkp').onclick=download;$('#rst').onchange=e=>restore(e.target.files[0]);
- $('#sy').onclick=()=>{const u=$('#ghu').value.trim(),k=$('#ghk').value.trim()||get('gh',{})?.k;if(!u||!k)return toast('Faltan el usuario o la clave');put('gh',{u,k});put('synced',false);put('bsha',null);put('bdirty',true);VOC.resetSync();sync(true)};
- $('#gks').onclick=async e=>{const k=$('#gk').value.trim()||get('key','');if(!k)return toast('Pega primero tu clave');const b=e.target;b.disabled=true;b.textContent='Comprobando…';
-  try{const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=1',{headers:{'x-goog-api-key':k}});if(r.ok){put('key',k);toast('La clave funciona y queda guardada en este dispositivo');$('#gk').value='';$('#gk').placeholder='Clave guardada'}else toast('Google rechaza esa clave')}catch(_){toast('No se pudo conectar con Google')}
-  b.disabled=false;b.textContent='Guardar y comprobar'};
- $('#wipe').onclick=e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Pulsa otra vez para borrar las dos claves';return}put('key','');put('gh',null);status('');toast('Claves borradas de este dispositivo. Tus datos siguen aquí.');options()};
+ $('#ic').onclick=e=>menu(e.currentTarget,[{t:'Cambiar el icono',i:'editar',f:pickIcon},{t:'Descargar mi icono',i:'baja',f:()=>{const a=document.createElement('a');a.href=get('icon','')||'icon-512.png';a.download='icono-latine.png';document.body.append(a);a.click();a.remove()}}]);
+ $('#bkp').onclick=()=>{download();toast('Copia descargada','ok')};$('#rst').onchange=e=>restore(e.target.files[0]);
+ $('#sy').onclick=async e=>{const u=$('#ghu').value.trim(),k=$('#ghk').value.trim()||get('gh',{})?.k;if(!u||!k)return toast('Faltan el usuario o la clave','err');const fin=carga(e.currentTarget,'Sincronizando…');put('gh',{u,k});put('synced',false);put('bsha',null);put('bdirty',true);VOC.resetSync();await sync(true);fin()};
+ $('#gks').onclick=async e=>{const k=$('#gk').value.trim()||get('key','');if(!k)return toast('Pega primero tu clave','err');const fin=carga(e.currentTarget,'Comprobando…');
+  try{const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=1',{headers:{'x-goog-api-key':k}});if(r.ok){put('key',k);toast('La clave funciona y queda guardada en este dispositivo','ok');$('#gk').value='';$('#gk').placeholder='Clave guardada'}else toast('Google rechaza esa clave','err')}catch(_){toast('No se pudo conectar con Google','err')}
+  fin()};
+ if($('#wipe'))$('#wipe').onclick=()=>confirma('¿Borrar tus claves?','Se borrarán de este dispositivo las claves de GitHub y de Google. Tus datos siguen aquí, pero dejarán de sincronizarse.','Borrar claves',()=>{put('key','');put('gh',null);status('');toast('Claves borradas de este dispositivo');options()});
  $('#recd').ontoggle=()=>VOC.recovery($('#rec'));
- $('#mu').onclick=()=>{set('music',!spot());au.pause();end=0;loaded=false;player();options()};
- $('#ic').onclick=pickIcon;$('#ex').onchange=e=>set('exam',e.target.value);
+ $('#mu').onchange=()=>{set('music',!spot());au.pause();end=0;loaded=false;player();tick()};
+ $('#ex').onchange=e=>{set('exam',e.target.value);toast('Fecha guardada','ok')};
 }
 $('#mini').onclick=()=>timer();
 addEventListener('keydown',e=>{if(e.key==='Escape')$('#sheet')?.remove()});
