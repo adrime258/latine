@@ -120,6 +120,15 @@ const pon=(s,o)=>{const a=M[s].get(o.id);if(a&&s==='sess'){Object.keys(a).forEac
 
 /* ───────── Fusión entre dispositivos ───────── */
 const occK=o=>(o.tx||[o.autor,o.obra,o.ref].map(nes).join('/'))+'|'+nl(o.form);
+/* Fichas, textos y sesiones que llegan de fuera: cada campo, con su tipo */
+const AL=x=>Array.isArray(x)?x.filter(y=>typeof y==='string').map(y=>y.slice(0,1000)):[],ob=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{},idOk=x=>typeof x==='string'&&x.length>0&&x.length<300&&!/[<>"'&`\\]/.test(x);
+const VALE={
+ texts:x=>({...x,la:T_(x.la,2e6),autor:T_(x.autor,200),obra:T_(x.obra,300),lugar:T_(x.lugar,300),ref:T_(x.ref,300),obs:T_(x.obs,20000),just:T_(x.just,5000),atr:['conf','prob','desc','manual'].includes(x.atr)?x.atr:'desc',src:L_(x.src).map(s=>({t:T_(s.t,500),...(/^https:\/\//.test(s.u||'')&&{u:String(s.u).slice(0,2000)})})),d:N_(x.d)}),
+ entries:x=>{const r={...x};for(const k of ['lema','enun','g','cl','tipo','reg','con','part','fa','nota','campo','fr','src'])r[k]=T_(x[k],2000);r.cat=Object.hasOwn(CAT,x.cat)?x.cat:'otra';r.dif=[1,2,3,4].includes(x.dif)?x.dif:3;r.sig=AL(x.sig);r.rel=AL(x.rel);r.ok2=AL(x.ok2);r.ver={s:['ok','disc','no'].includes(x.ver?.s)?x.ver.s:'no',x:T_(x.ver?.x,2000)};r.d=N_(x.d);
+  r.occ=L_(x.occ).map(o=>{const q={...o};for(const k of ['form','frag','sig','trad','autor','obra','ref','tx'])if(o[k]!==undefined)q[k]=T_(o[k],4000);q.form=T_(o.form,300);if(o.n!==undefined)q.n=N_(o.n,1);return q});return r},
+ marks:x=>{const r={...x};if(x.st!==undefined&&!Object.hasOwn(EST,x.st))delete r.st;for(const k of ['stT','favT','v'])if(x[k]!==undefined)r[k]=N_(x[k]);if(x.fav!==undefined)r.fav=!!x.fav;return r},
+ sess:x=>({...x,d:N_(x.d),q:AL(x.q),i:N_(x.i),vis:SANO.horas(x.vis),mk:Object.fromEntries(Object.entries(ob(x.mk)).filter(([k,m])=>/^\d+$/.test(k)&&Array.isArray(m)&&'sdn'.includes(m[0])&&Number.isFinite(m[1]))),r:(Array.isArray(x.r)?x.r:[]).filter(y=>Array.isArray(y)&&y.length>=4&&y.every(Number.isFinite)),te:N_(x.te),tj:N_(x.tj),lim:N_(x.lim),fin:N_(x.fin),juego:Object.hasOwn(G,x.juego)?x.juego:'trad',cfg:{...ob(x.cfg),autores:AL(ob(x.cfg).autores)}})};
+const valida=(s,l)=>L_(l).filter(x=>idOk(x.id)).map(x=>{const r=VALE[s](x);if(x.t!==undefined)r.t=N_(x.t);return r});
 const uneOcc=(a,b)=>{const m=new Map();[...(a||[]),...(b||[])].forEach(o=>{const k=occK(o),p=m.get(k);if(!p||(!p.sig&&o.sig)||(!p.frag&&o.frag))m.set(k,{...p,...o})});return[...m.values()].sort((x,y)=>occK(x)<occK(y)?-1:1)};
 const uniq=a=>[...new Set(a)];
 const FUS={
@@ -130,11 +139,10 @@ const FUS={
  sess:(a,b)=>{const w=(b.t||0)>(a.t||0)?b:a,r=new Map([...a.r,...b.r].map(x=>[x.slice(0,2).join()+x[3],x])),vis={...a.vis},mk={...a.mk};
   for(const k in b.vis)vis[k]=vis[k]?Math.min(vis[k],b.vis[k]):b.vis[k];for(const k in b.mk)if(!mk[k]||b.mk[k][1]>mk[k][1])mk[k]=b.mk[k];
   return{...w,vis,mk,r:[...r.values()].sort((x,y)=>x[0]-y[0]||x[1]-y[1]),te:Math.max(a.te,b.te),tj:Math.max(a.tj,b.tj),fin:a.fin||b.fin||0}}};
-function volcar(f){const o={v:1,gone:{}};for(const s of FILES[f]){o[s]=[...M[s].values()].sort((a,b)=>a.id<b.id?-1:1);for(const k in gone)if(k.startsWith(s+'|'))o.gone[k]=gone[k]}return o}
 function fundir(f,re){
- const g={...gone};for(const k in re.gone||{})g[k]=Math.max(g[k]||0,re.gone[k]);
+ const g={...gone};const rg=SANO.horas(re.gone);for(const k in rg)g[k]=Math.max(g[k]||0,rg[k]);
  const o={v:1,gone:{}};
- for(const s of FILES[f]){const m=new Map(M[s]);for(const x of re[s]||[]){if(!x||!x.id)continue;const p=m.get(x.id);m.set(x.id,p?FUS[s](p,x):x)}
+ for(const s of FILES[f]){const m=new Map(M[s]);for(const x of valida(s,re[s])){const p=m.get(x.id);m.set(x.id,p?FUS[s](p,x):x)}
   for(const [id,x] of m)if((g[s+'|'+id]||0)>=(x.t||1))m.delete(id);
   o[s]=[...m.values()].sort((a,b)=>a.id<b.id?-1:1);for(const k in g)if(k.startsWith(s+'|'))o.gone[k]=g[k]}
  if(o.entries)o.entries=o.entries.map(e=>e.occ?.some(c=>c.tx&&g['texts|'+c.tx])?{...e,occ:e.occ.filter(c=>!(c.tx&&g['texts|'+c.tx]))}:e);
@@ -167,7 +175,7 @@ const resetSync=()=>Object.keys(FILES).forEach(f=>{put('vs_'+f,null);put('vd_'+f
 
 /* ───────── Copias y recuperación ───────── */
 const dump=()=>({texts:[...M.texts.values()],entries:[...M.entries.values()],marks:[...M.marks.values()],sess:[...M.sess.values()]});
-function restaurar(d){if(!d)return 0;let n=0;for(const s of STORES){const add=(d[s]||[]).filter(o=>o?.id&&!M[s].has(o.id));
+function restaurar(d0){if(!d0)return 0;const d={};for(const s of STORES)d[s]=valida(s,d0[s]);let n=0;for(const s of STORES){const add=(d[s]||[]).filter(o=>o?.id&&!M[s].has(o.id));
   /* si la palabra ya existe, se conserva tu ficha y se suman los contextos que falten */
   if(s==='entries')for(const o of d[s]||[]){const e=o?.id&&M[s].get(o.id);if(e){const occ=uneOcc(e.occ,o.occ);if(occ.length>e.occ.length)add.push({...e,occ})}}
  if(add.length){saveAll(s,add);n+=add.length}}return n}
@@ -306,7 +314,7 @@ async function deLexico(c,w,la,sig){return{lema:c.lema,cat:c.cat,enun:c.enun,g:c
 function muestras(la){const w=tok(la).map(x=>x.w),n=w.length,L=Math.min(6,n);if(n<4)return[];const k=n<12?1:n<24?2:4,out=[];for(let i=0;i<k;i++){const p=k===1?0:Math.round(i*(n-L)/(k-1));out.push(w.slice(p,p+L).join(' '))}return uniq(out)}
 async function vicifons(la){
  const pg=new Map(),ph=muestras(la);
- await Promise.all(ph.map(async f=>{const r=await fetch('https://la.wikisource.org/w/api.php?action=query&generator=search&gsrlimit=8&gsrnamespace=0&prop=links&plnamespace=102&pllimit=max&format=json&origin=*&gsrsearch='+encodeURIComponent('"'+f+'"'));if(!r.ok)throw Error('Vicifons '+r.status);
+ await Promise.all(ph.map(async f=>{const r=await pide('vici','https://la.wikisource.org/w/api.php?action=query&generator=search&gsrlimit=8&gsrnamespace=0&prop=links&plnamespace=102&pllimit=max&format=json&origin=*&gsrsearch='+encodeURIComponent('"'+f+'"'));if(!r.ok)throw Error('Vicifons '+r.status);
   const j=await r.json();for(const p of Object.values(j.query?.pages||{})){const o=pg.get(p.title)||{t:p.title,n:0,aut:uniq((p.links||[]).map(l=>scriptor(l.title)).filter(Boolean)),otros:(p.links||[]).length};o.n++;pg.set(p.title,o)}}));
  return{total:ph.length,pag:[...pg.values()].sort((a,b)=>b.n-a.n)};
 }
@@ -428,7 +436,7 @@ function limpiaTexto(t){
 function deNombre(n){const m=n.replace(/\.\w+$/,'').replace(/_/g,' ').match(/^\s*([^-–—]+?)\s*[-–—]+\s*(.+?)[. ]*$/);const a=m&&canon(m[1]);return m&&authors().concat(AUT).includes(a)?{autor:a,obra:m[2].replace(/\s+/g,' ')}:null}
 function textos(){
  const T=[...M.texts.values()].sort((a,b)=>(a.autor||'~').localeCompare(b.autor||'~','es')||a.d-b.d),n=new Map();todos().forEach(e=>uniq(e.occ.map(o=>o.tx)).forEach(i=>i&&n.set(i,(n.get(i)||0)+1)));
- pinta('textos',`${T.length?uniq(T.map(t=>t.autor)).map(a=>`<div class="card"><h2>${esc(a||'Autor sin identificar')}</h2>${T.filter(t=>t.autor===a).map(t=>`<button class="wl" data-t="${t.id}"><b>${esc([t.obra,t.lugar,t.ref].filter(Boolean).join(', ')||'Sin título')}</b><small>${esc(t.la.slice(0,80))}…</small><small>${plural(n.get(t.id)||0,'palabra','palabras')}${t.atr==='prob'?' · atribución probable':''}</small></button>`).join('')}</div>`).join(''):`<div class="card">${vacio('capsa','Aquí reunirás los pasajes que trabajes, ordenados por autor.','<button class="p" id="add0">Añadir el primero</button>')}</div>`}`,'Mis textos',home,`<button class="p" id="add" aria-haspopup="menu">${ico('mas')}Nuevo</button>`);
+ pinta('textos',`${T.length?uniq(T.map(t=>t.autor)).map(a=>`<div class="card"><h2>${esc(a||'Autor sin identificar')}</h2>${T.filter(t=>t.autor===a).map(t=>`<button class="wl" data-t="${esc(t.id)}"><b>${esc([t.obra,t.lugar,t.ref].filter(Boolean).join(', ')||'Sin título')}</b><small>${esc(t.la.slice(0,80))}…</small><small>${plural(n.get(t.id)||0,'palabra','palabras')}${t.atr==='prob'?' · atribución probable':''}</small></button>`).join('')}</div>`).join(''):`<div class="card">${vacio('capsa','Aquí reunirás los pasajes que trabajes, ordenados por autor.','<button class="p" id="add0">Añadir el primero</button>')}</div>`}`,'Mis textos',home,`<button class="p" id="add" aria-haspopup="menu">${ico('mas')}Nuevo</button>`);
  $('#add').onclick=e=>nuevoMenu(e.currentTarget);if($('#add0'))$('#add0').onclick=()=>anadir();on('[data-t]',b=>texto(b.dataset.t));
 }
 const ATR={conf:'Autoría confirmada',prob:'Atribución probable',desc:'Autoría desconocida',manual:'Autoría asignada por ti'};
@@ -778,5 +786,6 @@ function refreshV(){const m={home,textos,lexico:()=>lexico(),stats,texto:()=>tex
 function start(){if(started)return;started=true;ready.then(()=>{copiaDiaria().catch(()=>{});if(document.body.dataset.s==='voc')refreshV();else if(document.body.classList.contains('isHome')&&$('.hero')&&!$('#menuw'))window.home()})}
 const busca=w=>{const l=lemmas(w)[0];lexico({...F0(),q:todos().some(e=>pasa(e,{...F0(),q:w}))?w:l?.lema||w})};
 return{ready,start,home,hoy,anadir,busca,sync:sync2,resetSync,refresh:refreshV,dump,restore:restaurar,recovery,autores,canon,inVoc,fromBook,capture,fromPractice,
- _t:{M,P,pr,lemmas,loadLex,verificar,contrasta,deIA,comprueba,crea,vistas,soloVistas,preparaRonda,nuevaSesion,sesion,centro,juega,config,candidatas,estudio,pasa,F0,guarda,save,saveAll,del,identificar,porAutor,recomienda,fundir,stats,lexico,texto,ses,G,GK,get ronda(){return ronda},get q(){return qAct},anadir,leeFichero,copiaDiaria,kvKeys,ficha,editar,lexico,limpiaTexto,deNombre,cuenta,cruzar,lemmas,fraseDe,ENTK,buscar,deLexico}};
+ /* Acceso para las pruebas: solo existe en el ordenador de desarrollo, nunca en la web publicada */
+ ...(location.hostname==='localhost'&&{_t:{M,P,pr,lemmas,loadLex,verificar,contrasta,deIA,comprueba,crea,vistas,soloVistas,preparaRonda,nuevaSesion,sesion,centro,juega,config,candidatas,estudio,pasa,F0,guarda,save,saveAll,del,identificar,porAutor,recomienda,fundir,stats,lexico,texto,ses,G,GK,get ronda(){return ronda},get q(){return qAct},anadir,leeFichero,copiaDiaria,kvKeys,ficha,editar,lexico,limpiaTexto,deNombre,cuenta,cruzar,lemmas,fraseDe,ENTK,buscar,deLexico}})};
 })();

@@ -1,6 +1,6 @@
 /* Latine: avisos del Pomodoro y uso sin conexión.
    La app se pide siempre primero a la red, para que las actualizaciones lleguen; si no hay red, se usa la copia. */
-const V='latine-6',APP=['./','index.html','vocabula.js'],EXTRA=['lexico.json','manifest.webmanifest','apple-touch-icon.png'],FIJOS=/(lexico\.json|pdf\.min\.js|pdf\.worker\.min\.js)$/;
+const V='latine-7',APP=['./','index.html','vocabula.js','app.js'],EXTRA=['lexico.json','manifest.webmanifest','apple-touch-icon.png'],FIJOS=/(lexico\.json|pdf\.min\.js|pdf\.worker\.min\.js)$/;
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(async c=>{await c.addAll(APP);await Promise.allSettled(EXTRA.map(u=>c.add(u)))}).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('latine-')&&x!==V).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 const guarda=async(q,r)=>{if(r.ok||r.type==='opaque'){const c=await caches.open(V);c.put(q,r.clone()).catch(()=>{})}return r};

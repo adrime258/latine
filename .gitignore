@@ -1,0 +1,12 @@
+# Claves y datos personales: nunca en este repositorio (es público)
+.env*
+*.key
+*.pem
+copia-latine*.json
+mis-datos-latine*.json
+vocabulario-inicial*.json
+datos.json
+banco.json
+vocabula.json
+progreso.json
+node_modules/
